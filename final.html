@@ -127,7 +127,7 @@
 
             
 
-            .positions {
+            .positionsscores {
                 width: 30%;
                 font-size: 2.5lvh;
                 font-weight: 400;
@@ -451,11 +451,11 @@
                     let box = document.createElement("div");
                     box.id = "box" + i;
                     box.className = "teams";
-                    box.setAttribute("onclick", "showStats(this.id);return false;");                  
                     
-                    let positions = document.createElement("span");
-                    positions.id = "positions" + i;
-                    positions.className = "positions";  
+                    
+                    let positionsscores = document.createElement("span");
+                    positionsscores.id = "positionsscores" + i;
+                    positionsscores.className = "positionsscores";  
                     
                     let playersnamesscores = document.createElement("span");
                     playersnamesscores.id = "playersnamesscores" + i;
@@ -470,7 +470,7 @@
                     
                     
                    
-                    box.appendChild(positions);
+                    box.appendChild(positionsscores);
                     box.appendChild(playersnamesscores);
                     box.appendChild(playertotalscores);
                
@@ -491,7 +491,7 @@
                     setTimeout(function () {
                         //if (el.players !== "") {
                         
-                        bodyUpdate(el.positions, el.playersnamesscores, el.playertotalscores, i);
+                        bodyUpdate(el.positionsscores, el.playersnamesscores, el.playertotalscores, i);
                         //}
                     }, k * 100);
                 });
@@ -500,7 +500,7 @@
 
             
 
-            function bodyUpdate(positions, playersnamesscores, playertotalscores, i) {
+            function bodyUpdate(positionsscores, playersnamesscores, playertotalscores, i) {
                 //positions++;
                 //temp
 
@@ -512,12 +512,12 @@
                 
                 
                 let element = AllTeams[i];
-                let elementPositions = element.querySelector(".positions");
+                let elementPositionsscores = element.querySelector(".positionsscores");
                 let elementNames = element.querySelector(".playersnamesscores");
                 let elementScores = element.querySelector(".playertotalscores");
                
                 
-                elementPositions.innerHTML = positions;
+                elementPositionsscores.innerHTML = positionsscores;
                 elementNames.innerHTML = playersnamesscores;
                 elementScores.innerHTML = playertotalscores;
              
@@ -526,16 +526,16 @@
                 
                
                 // fade in results
-                elementPositions.style.opacity = 0;
+                elementPositionsscores.style.opacity = 0;
                 elementNames.style.opacity = 0;
                 elementScores.style.opacity = 0;
          
-                elementPositions.style.transition = "opacity 3s";
+                elementPositionsscores.style.transition = "opacity 3s";
                 elementNames.style.transition = "opacity 3s";
                 elementScores.style.transition = "opacity 3s";
              
                 
-                elementPositions.style.opacity = 1;
+                elementPositionsscores.style.opacity = 1;
                 elementNames.style.opacity = 1;
                 elementScores.style.opacity = 1;
           
