@@ -750,8 +750,11 @@
                 elementCb6.innerHTML = cb6s;
                 elementCb3.innerHTML = cb3s;
                 elementCb1.innerHTML = cb1s;
-                elementPoints.innerHTML = points + " points";
-                
+                if (points == 1){
+                   elementPoints.innerHTML = points + " point";
+                } else {
+                   elementPoints.innerHTML = points + " points";
+                }
                 // start - don't show if no countbacks
                 if (cb9s == 0){
                  elementCb9.style.visibility = "hidden";
