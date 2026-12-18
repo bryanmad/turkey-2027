@@ -132,7 +132,7 @@
             getData();
 
             async function getData() {
-                var url = "https://opensheet.elk.sh/19wHh6ZzDbElLbV7rI9FMPqy7Op0W4LDRGis3mv-XT1U/blindgolfer";
+                var url = "https://opensheet.elk.sh/1NJXGls8nRMSZtVL7lalEd2q_E8PTL2c2PE1hV4wMoiY/blindgolfer";
                 try {
                     // 10 second timeout
                     const dataStream = await fetch(url, {
@@ -148,7 +148,16 @@
                             return el.list !== "";
                         });
 
-                        for (i = 0; i <= 11; i++) {
+
+console.log(data);
+
+
+
+
+
+
+
+                        for (i = 0; i <= 15; i++) {
                             if (today == "Saturday") {
                                 document.getElementById("list" + i).innerText = data[i].Saturday;
                                 if (i == 0) {
@@ -169,20 +178,24 @@
                                 if (i == 0) {
                                     document.getElementById("headerpagetwo").innerText = "Tuesday Blindgolfer";
                                 }
-                            } else if (i == 0) {
-                            
-                            
-                            
-                            document.getElementById("list" + i).innerText = data[i].Friday;
-                            
-                            
-                            
-                            
-                                document.getElementById("list" + i).innerText = "not a competition day";
-                                document.getElementById("headerpagetwo").innerText = "No Blindgolfer";
+                            }  else if (today == "Wednesday") {
+                                document.getElementById("list" + i).innerText = data[i].Wednesday;
+                                if (i == 0) {
+                                    document.getElementById("headerpagetwo").innerText = "Wednesday Blindgolfer";
+                                }
+                            }  else if (today == "Thursday") {
+                                document.getElementById("list" + i).innerText = data[i].Thursday;
+                                if (i == 0) {
+                                    document.getElementById("headerpagetwo").innerText = "Thursday Blindgolfer";
+                                }
+                            }  else if (today == "Friday") {
+                                document.getElementById("list" + i).innerText = data[i].Friday;
+                                if (i == 0) {
+                                    document.getElementById("headerpagetwo").innerText = "Friday Blindgolfer";
+                                }
                             }
-                        }
-                    }
+                         }
+                      }
                 } catch (err) {
                     console.error(err.message);
                     if (err.name === "TimeoutError") {
