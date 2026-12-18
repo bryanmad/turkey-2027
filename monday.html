@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css?family=Kalam" rel="stylesheet" />
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
- <style>
+    <style>
       * {
         margin: 0;
         padding: 0;
@@ -77,7 +77,11 @@
         background: rgba(105, 105, 105, 0.8);
         display: flex;
         align-items: center;
-        border-radius: 5px; //10px;
+        transition-property: top;
+        /* how fast ? */
+        transition-duration: 200ms;
+        border-radius: 5px;
+        transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
         border: 2px solid rgba(255, 255, 255, 0.3);
         margin-left: 100%;
         box-shadow: inset 6px 6px 10px 0 rgba(0, 0, 0, 0.2), inset -6px -6px 10px 0 rgba(255, 255, 255, 0.2);
@@ -91,17 +95,22 @@
 
       .teamhcps {
         width: 90%;
-        height: calc(100lvh / 21);
+        height: calc(100lvh / 24);
+        /* 16 players*/
         margin-left: 5%;
-        margin-top: 1%;
-        margin-bottom: 1%;
-        padding-left: 5vw;
+        margin-top: 1lvh;
+        margin-bottom: 1lvh;
         background: rgba(105, 105, 105, 0.8);
-        box-shadow: 0 3px 5px black;
         display: flex;
         align-items: center;
-        border-radius: 5px;
+        //transition-property: top;
+        /* how fast ? */
+        //transition-duration: 200ms;
+        border-radius: 5px; //10px;
+        //transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
         border: 2px solid rgba(255, 255, 255, 0.3);
+        margin-left: 100%;
+        box-shadow: inset 6px 6px 10px 0 rgba(0, 0, 0, 0.2), inset -6px -6px 10px 0 rgba(255, 255, 255, 0.2);
       }
 
       .names {
@@ -114,12 +123,13 @@
       }
 
       .namehcps {
-        width: 30%;
+        width: 40%;
         display: flex;
         align-items: center;
         justify-content: left;
         font-size: 2.5lvh;
         font-weight: 400;
+        padding-left: 3vw;
       }
 
       .points {
@@ -129,6 +139,7 @@
         display: flex;
         text-align: center;
         justify-content: center;
+        //padding-left: 5lvh;
         font-style: italic;
       }
 
@@ -573,9 +584,23 @@
           elementHcps.innerHTML = hcps;
           elementTees.innerHTML = tees
         }
+        
         // fade in results
-        element.style.transition = "opacity 0.1s";
+        elementNamehcps.style.opacity = 0;
+        elementHcps.style.opacity = 0;
+        elementTees.style.opacity = 0;
+       
+        elementNamehcps.style.transition = "opacity 3s";
+        elementHcps.style.transition = "opacity 3s";
+        elementTees.style.transition = "opacity 3s";
+        
+        elementNamehcps.style.opacity = 1;
+        elementHcps.style.opacity = 1;
+        elementTees.style.opacity = 1;
+      
         element.style.opacity = 1;
+      
+        element.classList.add("animate");
       }
 
       function bodyUpdate(positions, names, scores, cb9s, cb6s, cb3s, cb1s, points, i) {
