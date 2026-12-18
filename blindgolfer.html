@@ -113,10 +113,18 @@
         border: 2px solid rgba(255, 255, 255, 0.3);
       }
 
-  
+      .names {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: left;
+        font-size: 2.5lvh;
+        font-weight: 400;
+        padding-left: 3vw;
+      }
 
       .namehcps {
-        width: 100%;
+        width: 30%;
         display: flex;
         align-items: center;
         justify-content: left;
@@ -124,7 +132,124 @@
         font-weight: 400;
       }
 
-    
+      .points {
+        width: 30%;
+        font-size: 2lvh;
+        font-weight: 400;
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        //padding-left: 5lvh;
+        font-style: italic;
+      }
+
+      .cb9s,
+      .cb6s,
+      .cb3s,
+      .cb1s {
+        width: 6%;
+        font-size: 1.5lvh;
+        font-weight: 400;
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        border: 1px solid silver;
+        border-radius: 3px;
+        opacity: 0.5;
+        padding: 2px;
+      }
+
+      .tees {
+        width: 50%;
+        font-size: 2.5lvh;
+        font-weight: 400;
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        padding-left: 5lvh;
+      }
+
+      #tees0,
+      #tees1,
+      #tees2,
+      #tees3,
+      #hcps0,
+      #hcps1,
+      #hcps2,
+      #hcps3,
+      #namehcps0,
+      #namehcps1,
+      #namehcps2,
+      #namehcps3 {
+        color: white;
+      }
+
+      #tees4,
+      #tees5,
+      #tees6,
+      #tees7,
+      #hcps4,
+      #hcps5,
+      #hcps6,
+      #hcps7,
+      #namehcps4,
+      #namehcps5,
+      #namehcps6,
+      #namehcps7 {
+        color: cyan;
+      }
+
+      #tees8,
+      #tees9,
+      #tees10,
+      #tees11,
+      #hcps8,
+      #hcps9,
+      #hcps10,
+      #hcps11,
+      #namehcps8,
+      #namehcps9,
+      #namehcps10,
+      #namehcps11 {
+        color: yellow;
+      }
+
+      #tees12,
+      #tees13,
+      #tees14,
+      #tees15,
+      #hcps12,
+      #hcps13,
+      #hcps14,
+      #hcps15,
+      #namehcps12,
+      #namehcps13,
+      #namehcps14,
+      #namehcps15 {
+        color: limeGreen;
+      }
+
+      .positions {
+        width: 15%;
+        font-size: 2.5lvh;
+        font-weight: 400;
+        display: flex;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .hcps {
+        width: 12%;
+        font-size: 2.5lvh;
+        font-weight: 400;
+        display: flex;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .scores {
+        width: 20%;
+      }
 
       @keyframes fade-in {
         from {
@@ -224,20 +349,6 @@
     <div id="mainpage">
       <div id="createleaderboarditems">
         <!-- this is overwritten on start -->
-        
-        
-        
-        
-        
-        <div style="margin-top: 8px"></div>
-
-        <!-- spacer -->
-        <div class="spacer1vh"></div>
-        
-        
-        
-        
-        
         <div class="container">
           <div class="flex">
             <div class="loader"></div>
@@ -294,160 +405,112 @@
       // async function getData()
       // - gets results data
       //=============================================================
-      //=================================================================================
-            // this runs on startup or reload
-            //
-            //=================================================================================
-            // prevent default img menu of options
-            document.addEventListener("contextmenu", (event) => {
-                event.preventDefault();
-            });
-            $("#pagetwo").fadeIn(500);
-
-            var today;
-
-            //document.getElementById("headerpagetwo").innerText = today + " Blindgolfer";
-            getData();
-
-            async function getData() {
-                var url = "https://opensheet.elk.sh/1NJXGls8nRMSZtVL7lalEd2q_E8PTL2c2PE1hV4wMoiY/blindgolfer";
-                try {
-                    // 10 second timeout
-                    const dataStream = await fetch(url, {
-                        signal: AbortSignal.timeout(10000)
-                    });
-                    if (!dataStream.ok) {
-                        throw new Error(`Response status: ${dataStream.status}`);
-                    } else {
-                        data = await dataStream.json();
-                        today = data[0].day;
-                        // don't need blank players
-                        data = data.filter(function (el) {
-                            return el.list !== "";
-                        });
-
-
-console.log(data);
-
-
-
-
-
-
-
-                         
-                               document.getElementById("mainpageleft").innerText = "Blindgolfer for " + today;
-                               
-  
-                         
-                         
-                         useData();
-                         
-                         
-                         
-                      }
-                } catch (err) {
-                    console.error(err.message);
-                    if (err.name === "TimeoutError") {
-                        // This exception is from the abort signal
-                        console.error("Timeout: no results within 10 seconds");
-                    } else if (err.name === "AbortError") {
-                        // This exception is from the fetch itself
-                        console.error("Fetch aborted by user action (browser stop button, closing tab, etc.");
-                    } else if (err.name === "TypeError") {
-                        console.error("AbortSignal.timeout() method is not supported");
-                    } else {
-                        // A network error, or some other problem.
-                        console.error(`Error: type: ${err.name}, message: ${err.message}`);
-                    }
-                }
+      async function getData() {
+        var url = "https://opensheet.elk.sh/1NJXGls8nRMSZtVL7lalEd2q_E8PTL2c2PE1hV4wMoiY/blindgolfer";
+        try {
+          const dataStream = await fetch(url, {
+            signal: AbortSignal.timeout(getDataRetryCount * 1000 + 2000)
+          });
+          if (!dataStream.ok) {
+            throw new Error(`Response status: ${dataStream.status}`);
+          } else {
+            data = await dataStream.json();
+            $("#mainpage").fadeIn(500);
+            if (data[0].list.length > 0) {
+              // don't need blank players
+              data = data.filter(function(el) {
+                return el.list !== "";
+              });
+              document.getElementById("mainpageleft").innerText = "Blindgolfer for " + data[0].day;
+              useDataResults();
             }
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-    
+          }
+        } catch (err) {
+          console.error(err.message);
+          if (err.name === "TimeoutError") {
+            // This exception is from the abort signal
+            console.error("Timeout: server too busy");
+          } else if (err.name === "AbortError") {
+            // This exception is from the fetch itself
+            console.error("Fetch aborted by user action (browser stop button, closing tab, etc.");
+          } else if (err.name === "TypeError") {
+            console.error("AbortSignal.timeout() method is not supported");
+          } else {
+            // A network error, or some other problem.
+            console.error(`Error: type: ${err.name}, message: ${err.message}`);
+          }
+          // retry
+          getDataRetryCount++;
+          if (getDataRetryCount < 5) {
+            document.getElementsByClassName("load-text")[0].innerText =
+              "retrying " + getDataRetryCount + "/5";
+            await sleep(getDataRetryCount * 1000 + 2000);
+            getData();
+          }
+          if (getDataRetryCount == 5) {
+            document.getElementsByClassName("load-text")[0].innerText = "Please try again later.";
+          }
+        }
+      }
       //=============================================================
       // functions - run when called
       //=============================================================
-      function useData() {
+     
+
+      function useDataResults() {
         let container = document.getElementById("createleaderboarditems");
         // empty container
         container.innerHTML = "";
-        // build screen
         data.forEach((el, i) => {
           let box = document.createElement("div");
           box.id = "box" + i;
-          box.className = "teamhcps";
-          let namehcps = document.createElement("span");
-          namehcps.id = "namehcps" + i;
-          namehcps.className = "namehcps";
-          box.appendChild(namehcps);
+          box.className = "teams";
+        
+          let names = document.createElement("span");
+          names.id = "names" + i;
+          names.className = "names";
+          names.innerHTML = el.names;
+          
+       
+          box.appendChild(names);
+          
           container.appendChild(box);
           // fade the initial view
-          box.style.opacity = 0.3;
-          
-          
-        console.log("early each = " + el.list)
-          
-          
-          
+          container.style.opacity = 0.3;
         });
         var k = 0;
         // do proper display
+        document.getElementById("createleaderboarditems").style.opacity = 1;
         data.forEach((el, i) => {
-        console.log("each = " + el.list)
           k++;
           setTimeout(function() {
-            //console.log("run ... 1", el.hcpplayers, el.hcps);
-            if (el.list !== "") {
-              bodyUpdateHcps(el.list, i);
-            }
-          }, k * 300);
+            bodyUpdate(el.list, i);
+          }, k * 100);
         });
-        
       }
 
       
 
-      function bodyUpdateHcps(namehcps, i) {
-      
-      
-      console.log("in bodyUpdateHcps")
-      
-        // find the correct data
-        //data.find((team) => team.players === namehcps);
-        // find the correct place for the data
-        let AllTeams = Array.from(document.querySelectorAll(".teamhcps"));
+      function bodyUpdate(names, i) {
+        data.find((teams) => teams.names === names);
+        let AllTeams = Array.from(document.querySelectorAll(".teams"));
         let element = AllTeams[i];
-        let elementNamehcps = element.querySelector(".namehcps");
+        let elementNames = element.querySelector(".names");
         
-        //if (elementNamehcps.innerHTML == namehcps) {
-          elementNamehcps.innerHTML = namehcps;
-          
-        //}
-        // fade in results
-        element.style.transition = "opacity 0.1s";
-        element.style.opacity = 1;
-      }
 
-      
+        elementNames.innerHTML = names;
+       
+        
+        // fade in results
+
+        elementNames.style.opacity = 0;
+       
+        elementNames.style.transition = "opacity 3s";
+        
+        elementNames.style.opacity = 1;
+       
+        element.classList.add("animate");
+      }
     </script>
   </body>
 </html>
