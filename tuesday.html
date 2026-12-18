@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="ie=edge" http-equiv="X-UA-Compatible" />
+    <link href="originalgolf.svg" rel="icon" type="image/x-icon" />
+    <link rel="apple-touch-icon" sizes="180x180" href="originalgolf.svg" />
+    <title>turkey2027</title>
+    <link href="https://fonts.googleapis.com/css?family=Kalam" rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        width: 100vw;
+      }
+
+      body {
+        overflow: hidden;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 2lvh;
+        background: navy;
+      }
+
+      #mainpage {
+        background: navy;
+        width: 92.5%;
+        overflow: hidden;
+        max-width: 100%;
+        float: left;
+        text-align: left;
+        color: white;
+        height: auto;
+      }
+
+      #mainpageleft {
+        writing-mode: vertical-lr;
+        float: left;
+        color: dodgerBlue;
+        width: 7.5%;
+        padding-left: 1.5vw;
+        padding-top: 5lvh;
+        opacity: 1;
+        animation-name: fade-in;
+        animation-iteration-count: 1;
+        animation-timing-function: ease-in;
+        animation-duration: 2s;
+        font-size: 3lvh;
+      }
+
+      .spacer1lvh {
+        display: flex;
+        padding: 1lvh;
+      }
+
+      /* for each day */
+      #createleaderboarditems {
+        text-align: center;
+        color: white;
+        font-size: 2.5lvh;
+        height: auto;
+        display: block;
+      }
+
+      .teams {
+        width: 90%;
+        height: calc(100lvh / 24);
+        /* 16 players*/
+        margin-left: 5%;
+        margin-top: 1lvh;
+        margin-bottom: 1lvh;
+        background: rgba(105, 105, 105, 0.8);
+        display: flex;
+        align-items: center;
+        transition-property: top;
+        /* how fast ? */
+        transition-duration: 200ms;
+        border-radius: 5px; //10px;
+        transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        margin-left: 100%;
+        box-shadow: inset 6px 6px 10px 0 rgba(0, 0, 0, 0.2), inset -6px -6px 10px 0 rgba(255, 255, 255, 0.2);
+      }
+
+      /* how fast it slides in */
+      .animate {
+        transform: translate3d(-105%, 0, 0);
+        -webkit-transition: transform 0.5s ease;
+      }
+
+      .teamhcps {
+        width: 90%;
+        height: calc(100lvh / 21);
+        margin-left: 5%;
+        margin-top: 1%;
+        margin-bottom: 1%;
+        padding-left: 5vw;
+        background: rgba(105, 105, 105, 0.8);
+        box-shadow: 0 3px 5px black;
+        display: flex;
+        align-items: center;
+        transition-property: top;
+        /* how fast ? */
+        transition-duration: 500ms;
+        border-radius: 5px; //10px;
+        transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .names {
+        width: 25%;
+        display: flex;
+        align-items: center;
+        justify-content: left;
+        font-size: 2.5lvh;
+        font-weight: 400;
+      }
+
+      .namehcps {
+        width: 30%;
+        display: flex;
+        align-items: center;
+        justify-content: left;
+        font-size: 2lvh;
+        font-weight: 400;
+      }
+
+      .points {
+        width: 30%;
+        font-size: 2lvh;
+        font-weight: 400;
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        //padding-left: 5lvh;
+        font-style: italic;
+      }
+
+      .cb9s,
+      .cb6s,
+      .cb3s,
+      .cb1s {
+        width: 6%;
+        font-size: 1.5lvh;
+        font-weight: 400;
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        border: 1px solid silver;
+        border-radius: 3px;
+        opacity: 0.5;
+        padding: 2px;
+      }
+
+      .tees {
+        width: 35%;
+        font-size: 2.5lvh;
+        font-weight: 400;
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        padding-left: 5lvh;
+      }
+
+      #tees0,
+      #tees1,
+      #tees2,
+      #tees3,
+      #hcps0,
+      #hcps1,
+      #hcps2,
+      #hcps3,
+      #namehcps0,
+      #namehcps1,
+      #namehcps2,
+      #namehcps3 {
+        color: white;
+      }
+
+      #tees4,
+      #tees5,
+      #tees6,
+      #tees7,
+      #hcps4,
+      #hcps5,
+      #hcps6,
+      #hcps7,
+      #namehcps4,
+      #namehcps5,
+      #namehcps6,
+      #namehcps7 {
+        color: cyan;
+      }
+
+      #tees8,
+      #tees9,
+      #tees10,
+      #tees11,
+      #hcps8,
+      #hcps9,
+      #hcps10,
+      #hcps11,
+      #namehcps8,
+      #namehcps9,
+      #namehcps10,
+      #namehcps11 {
+        color: yellow;
+      }
+
+      #tees12,
+      #tees13,
+      #tees14,
+      #tees15,
+      #hcps12,
+      #hcps13,
+      #hcps14,
+      #hcps15,
+      #namehcps12,
+      #namehcps13,
+      #namehcps14,
+      #namehcps15 {
+        color: limeGreen;
+      }
+
+      .positions {
+        width: 15%;
+        font-size: 2.5lvh;
+        font-weight: 400;
+        display: flex;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .hcps {
+        width: 12%;
+        font-size: 2.5lvh;
+        font-weight: 400;
+        display: flex;
+        text-align: center;
+        justify-content: center;
+      }
+
+      .scores {
+        width: 20%;
+      }
+
+      @keyframes fade-in {
+        from {
+          opacity: 0%;
+          scale: 0.2;
+        }
+
+        to {
+          opacity: 100%;
+          scale: 1;
+        }
+      }
+
+      /* DivTable.com */
+      .container {
+        width: 100vw;
+        height: 40lvh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        background: navy;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        align-content: center;
+      }
+
+      .flex {
+        min-height: 60pt;
+      }
+
+      @keyframes loading {
+        0% {
+          width: 50pt;
+          height: 50pt;
+          margin-top: 0;
+        }
+
+        25% {
+          height: 4pt;
+          margin-top: 23pt;
+        }
+
+        50% {
+          width: 4pt;
+        }
+
+        75% {
+          width: 50pt;
+        }
+
+        100% {
+          width: 50pt;
+          height: 50pt;
+          margin-top: 0;
+        }
+      }
+
+      .loader {
+        width: 50pt;
+        height: 50pt;
+        border-radius: 100%;
+        border: cyan 4pt solid;
+        margin-left: auto;
+        margin-right: auto;
+        background-color: transparent;
+        animation: loading 1s infinite;
+      }
+
+      .load-text {
+        padding-top: 15px;
+        text-align: center;
+        font-size: 3lvh;
+        color: cyan;
+      }
+
+      #warning {
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: indigo;
+        width: 100vw;
+        height: 100vh;
+        z-index: 999;
+        text-align: center;
+        color: white;
+        padding-top: 40vh;
+        font-size: 6vh;
+        font-family: 'Kalam';
+      }
+    </style>
+  </head>
+  <body>
+    <div id="mainpageleft"></div>
+    <div id="mainpage">
+      <div id="createleaderboarditems">
+        <!-- this is overwritten on start -->
+        <div class="container">
+          <div class="flex">
+            <div class="loader"></div>
+          </div>
+          <div class="load-text">Loading...</div>
+        </div>
+        <!-- end of this is overwritten on start -->
+      </div>
+    </div>
+    <div style="margin-top: 8px"></div>
+    <!-- popup stats panel -->
+
+    <!-- spacer -->
+    <div class="spacer1lvh"></div>
+
+    <div id="warning">Not available in landscape orientation</div>
+
+    <script>
+      //=================================================================================
+      // this runs on startup or reload
+      //
+      //=================================================================================
+      // Detect whether device supports orientationchange event, otherwise fall back to
+      // the resize event.
+      var supportsOrientationChange = "onorientationchange" in window,
+        orientationEvent = supportsOrientationChange ? "orientationchange" : "resize";
+      window.addEventListener(
+        orientationEvent,
+        function() {
+          if (window.orientation == 0) {
+            document.getElementById("warning").style.display = "none";
+          } else if (window.orientation == 90 || window.orientation == -90) {
+            document.getElementById("warning").style.display = "block";
+          }
+        },
+        false
+      );
+      // prevent default img menu of options
+      //document.addEventListener("contextmenu", (event) => {
+      //    event.preventDefault();
+      //});
+      // declare global variables
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      var data;
+      var getDataRetryCount = 0;
+      //===========================
+      // this code runs at startup
+      //===========================
+      getData();
+      //=============================================================
+      // functions - run when called
+      //=============================================================
+      //=============================================================
+      // async function getData()
+      // - gets results data
+      //=============================================================
+      async function getData() {
+        var url = "https://opensheet.elk.sh/1NJXGls8nRMSZtVL7lalEd2q_E8PTL2c2PE1hV4wMoiY/resultsDay4";
+        try {
+          const dataStream = await fetch(url, {
+            signal: AbortSignal.timeout(getDataRetryCount * 1000 + 2000)
+          });
+          if (!dataStream.ok) {
+            throw new Error(`Response status: ${dataStream.status}`);
+          } else {
+            data = await dataStream.json();
+            $("#mainpage").fadeIn(500);
+            if (data[0].names.length > 0) {
+              // don't need blank players
+              data = data.filter(function(el) {
+                return el.names !== "";
+              });
+              document.getElementById("mainpageleft").innerText = "Leaderboard for Montgomerie on Tuesday";
+              useDataResults();
+            } else {
+              document.getElementById("mainpageleft").innerText = "Tee slots & hcps for Montgomerie on Tuesday";
+              useDataHcp();
+            }
+          }
+        } catch (err) {
+          console.error(err.message);
+          if (err.name === "TimeoutError") {
+            // This exception is from the abort signal
+            console.error("Timeout: server too busy");
+          } else if (err.name === "AbortError") {
+            // This exception is from the fetch itself
+            console.error("Fetch aborted by user action (browser stop button, closing tab, etc.");
+          } else if (err.name === "TypeError") {
+            console.error("AbortSignal.timeout() method is not supported");
+          } else {
+            // A network error, or some other problem.
+            console.error(`Error: type: ${err.name}, message: ${err.message}`);
+          }
+          // retry
+          getDataRetryCount++;
+          if (getDataRetryCount < 5) {
+            document.getElementsByClassName("load-text")[0].innerText =
+              "retrying " + getDataRetryCount + "/5";
+            await sleep(getDataRetryCount * 1000 + 2000);
+            getData();
+          }
+          if (getDataRetryCount == 5) {
+            document.getElementsByClassName("load-text")[0].innerText = "Please try again later.";
+          }
+        }
+      }
+      //=============================================================
+      // functions - run when called
+      //=============================================================
+      function useDataHcp() {
+        let container = document.getElementById("createleaderboarditems");
+        // empty container
+        container.innerHTML = "";
+        // build screen
+        data.forEach((el, i) => {
+          let box = document.createElement("div");
+          box.id = "box" + i;
+          box.className = "teamhcps";
+          let namehcps = document.createElement("span");
+          namehcps.id = "namehcps" + i;
+          namehcps.className = "namehcps";
+          namehcps.innerHTML = el.namehcps;
+          let hcps = document.createElement("span");
+          hcps.id = "hcps" + i;
+          hcps.className = "hcps";
+          let tees = document.createElement("span");
+          tees.id = "tees" + i;
+          tees.className = "tees";
+          tees.innerHTML = el.tees;
+          box.appendChild(namehcps);
+          box.appendChild(hcps);
+          box.appendChild(tees);
+          container.appendChild(box);
+          // fade the initial view
+          box.style.opacity = 0.3;
+        });
+        var k = 0;
+        // do proper display
+        data.forEach((el, i) => {
+          k++;
+          setTimeout(function() {
+            //console.log("run ... 1", el.hcpplayers, el.hcps);
+            if (el.namehcps !== "") {
+              bodyUpdateHcps(el.namehcps, el.hcps, el.tees, i);
+            }
+          }, k * 300);
+        });
+        document.getElementById("box0").style.borderColor = "white";
+        document.getElementById("box1").style.borderColor = "white";
+        document.getElementById("box2").style.borderColor = "white";
+        document.getElementById("box3").style.borderColor = "white";
+        document.getElementById("box4").style.borderColor = "cyan";
+        document.getElementById("box5").style.borderColor = "cyan";
+        document.getElementById("box6").style.borderColor = "cyan";
+        document.getElementById("box7").style.borderColor = "cyan";
+        document.getElementById("box8").style.borderColor = "yellow";
+        document.getElementById("box9").style.borderColor = "yellow";
+        document.getElementById("box10").style.borderColor = "yellow";
+        document.getElementById("box11").style.borderColor = "yellow";
+        document.getElementById("box12").style.borderColor = "limeGreen";
+        document.getElementById("box13").style.borderColor = "limeGreen";
+        document.getElementById("box14").style.borderColor = "limeGreen";
+        document.getElementById("box15").style.borderColor = "limeGreen";
+      }
+
+      function useDataResults() {
+        let container = document.getElementById("createleaderboarditems");
+        // empty container
+        container.innerHTML = "";
+        data.forEach((el, i) => {
+          let box = document.createElement("div");
+          box.id = "box" + i;
+          box.className = "teams";
+          box.setAttribute("onclick", "showStats(this.id);return false;");
+          let positions = document.createElement("span");
+          positions.id = "positions" + i;
+          positions.className = "positions";
+          let names = document.createElement("span");
+          names.id = "names" + i;
+          names.className = "names";
+          names.innerHTML = el.names;
+          let scores = document.createElement("span");
+          scores.id = "scores" + i;
+          scores.className = "scores";
+          let cb9s = document.createElement("span");
+          cb9s.id = "cb9s" + i;
+          cb9s.className = "cb9s";
+          let cb6s = document.createElement("span");
+          cb6s.id = "cb6s" + i;
+          cb6s.className = "cb6s";
+          let cb3s = document.createElement("span");
+          cb3s.id = "cb3s" + i;
+          cb3s.className = "cb3s";
+          let cb1s = document.createElement("span");
+          cb1s.id = "cb1s" + i;
+          cb1s.className = "cb1s";
+          let points = document.createElement("span");
+          points.id = "points" + i;
+          points.className = "points";
+          box.appendChild(positions);
+          box.appendChild(names);
+          box.appendChild(scores);
+          box.appendChild(cb9s);
+          box.appendChild(cb6s);
+          box.appendChild(cb3s);
+          box.appendChild(cb1s);
+          box.appendChild(points);
+          container.appendChild(box);
+          // fade the initial view
+          container.style.opacity = 0.3;
+        });
+        var k = 0;
+        // do proper display
+        document.getElementById("createleaderboarditems").style.opacity = 1;
+        data.forEach((el, i) => {
+          k++;
+          setTimeout(function() {
+            bodyUpdate(el.positions, el.names, el.scores, el.cb9s, el.cb6s, el.cb3s, el.cb1s, el.points, i);
+          }, k * 100);
+        });
+      }
+
+      function bodyUpdateHcps(namehcps, hcps, tees, i) {
+        // find the correct data
+        data.find((team) => team.players === namehcps);
+        // find the correct place for the data
+        let AllTeams = Array.from(document.querySelectorAll(".teamhcps"));
+        let element = AllTeams[i];
+        let elementNamehcps = element.querySelector(".namehcps");
+        let elementHcps = element.querySelector(".hcps");
+        let elementTees = element.querySelector(".tees");
+        if (elementNamehcps.innerHTML == namehcps) {
+          elementNamehcps.innerHTML = namehcps;
+          elementHcps.innerHTML = hcps;
+          elementTees.innerHTML = tees
+        }
+        // fade in results
+        element.style.transition = "opacity 0.1s";
+        element.style.opacity = 1;
+      }
+
+      function bodyUpdate(positions, names, scores, cb9s, cb6s, cb3s, cb1s, points, i) {
+        data.find((teams) => teams.names === names);
+        let AllTeams = Array.from(document.querySelectorAll(".teams"));
+        let element = AllTeams[i];
+        let elementPositions = element.querySelector(".positions");
+        let elementNames = element.querySelector(".names");
+        let elementScores = element.querySelector(".scores");
+        let elementCb9 = element.querySelector(".cb9s");
+        let elementCb6 = element.querySelector(".cb6s");
+        let elementCb3 = element.querySelector(".cb3s");
+        let elementCb1 = element.querySelector(".cb1s");
+        let elementPoints = element.querySelector(".points");
+        elementPositions.innerHTML = positions;
+        elementNames.innerHTML = names;
+        elementScores.innerHTML = scores;
+        elementCb9.innerHTML = cb9s;
+        elementCb6.innerHTML = cb6s;
+        elementCb3.innerHTML = cb3s;
+        elementCb1.innerHTML = cb1s;
+        if (points == 1) {
+          elementPoints.innerHTML = points + " point";
+        } else {
+          elementPoints.innerHTML = points + " points";
+        }
+        // start - don't show if no countbacks
+        if (cb9s == 0) {
+          elementCb9.style.visibility = "hidden";
+          elementCb6.style.visibility = "hidden";
+          elementCb3.style.visibility = "hidden";
+          elementCb1.style.visibility = "hidden";
+        }
+        // end - don't show if no countbacks
+        // fade in results
+        elementPositions.style.opacity = 0;
+        elementNames.style.opacity = 0;
+        elementScores.style.opacity = 0;
+        elementPoints.style.opacity = 0;
+        elementPositions.style.transition = "opacity 3s";
+        elementNames.style.transition = "opacity 3s";
+        elementScores.style.transition = "opacity 3s";
+        elementPoints.style.transition = "opacity 3s";
+        elementPositions.style.opacity = 1;
+        elementNames.style.opacity = 1;
+        elementScores.style.opacity = 1;
+        elementPoints.style.opacity = 1;
+        element.classList.add("animate");
+      }
+    </script>
+  </body>
+</html>
