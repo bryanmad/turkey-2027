@@ -1,130 +1,300 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-        <meta content="ie=edge" http-equiv="X-UA-Compatible" />
-        <link href="originalgolf.svg" rel="icon" type="image/x-icon" />
-        <link rel="apple-touch-icon" sizes="180x180" href="originalgolf.svg" />
-        <title>spain2026</title>
-        <link href="https://fonts.googleapis.com/css?family=Kalam" rel="stylesheet" />
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="ie=edge" http-equiv="X-UA-Compatible" />
+    <link href="originalgolf.svg" rel="icon" type="image/x-icon" />
+    <link rel="apple-touch-icon" sizes="180x180" href="originalgolf.svg" />
+    <title>turkey2027</title>
+    <link href="https://fonts.googleapis.com/css?family=Kalam" rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
-        <style>
-            * {
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-            }
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-            html {
-                width: 100vw;
-            }
+      html {
+        width: 100vw;
+      }
 
-            body {
-                overflow: hidden;
-                font-family: Arial, Helvetica, sans-serif;
-                font-size: 3vh;
-                background: Blue;
-                height: 100%;
-                width: 100%;
-            }
+      body {
+        overflow: hidden;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 2lvh;
+        background: navy;
+      }
 
-            .child-two {
-                height: 7vh;
-                font-size: 3vh;
-                flex-direction: row;
-                //display: flex;
-                display: inline-block;
-                width: 100%;
+      #mainpage {
+        background: navy;
+        width: 92.5%;
+        overflow: hidden;
+        max-width: 100%;
+        float: left;
+        text-align: left;
+        color: white;
+        height: auto;
+      }
 
-                line-height: 5vh; //100%;
-            }
+      #mainpageleft {
+        writing-mode: vertical-lr;
+        float: left;
+        color: dodgerBlue;
+        width: 7.5%;
+        padding-left: 1.5vw;
+        padding-top: 5lvh;
+        opacity: 1;
+        animation-name: fade-in;
+        animation-iteration-count: 1;
+        animation-timing-function: ease-in;
+        animation-duration: 2s;
+        font-size: 2.5lvh;
+      }
 
-            #headerpagetwo {
-                color: white;
-                background: black;
-                height: 100%;
-                width: 100%;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-            }
+      .spacer1lvh {
+        display: flex;
+        padding: 1lvh;
+      }
 
-            #pagetwo {
-                position: fixed;
-                top: 0;
-                left: 0;
-                height: 100vh;
-                width: 100vw;
-                background: Blue;
-                display: none;
-            }
+      /* for each day */
+      #createleaderboarditems {
+        text-align: center;
+        color: white;
+        font-size: 2.5lvh;
+        height: auto;
+        display: block;
+      }
 
-            .spacer1vh {
-                display: flex;
-                padding: 1vh;
-            }
+      .teams {
+        width: 90%;
+        height: calc(100lvh / 24);
+        /* 16 players*/
+        margin-left: 5%;
+        margin-top: 1lvh;
+        margin-bottom: 1lvh;
+        background: rgba(105, 105, 105, 0.8);
+        display: flex;
+        align-items: center;
+        transition-property: top;
+        /* how fast ? */
+        transition-duration: 200ms;
+        border-radius: 5px; //10px;
+        transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        margin-left: 100%;
+        box-shadow: inset 6px 6px 10px 0 rgba(0, 0, 0, 0.2), inset -6px -6px 10px 0 rgba(255, 255, 255, 0.2);
+      }
 
-            #list0,
-            #list1,
-            #list2,
-            #list3,
-            #list4,
-            #list5,
-            #list6,
-            #list7,
-            #list8,
-            #list9,
-            #list10,
-            #list11,
-            #list12,
-            #list13,
-            #list14,
-            #list15 {
-                display: block;
-                width: 100%;
-                //padding: 0.7vh;
-                padding-left: 2vh;
-                font-family: Kalam;
-                font-size: 3vh;
-                color: white;
-            }
+      /* how fast it slides in */
+      .animate {
+        transform: translate3d(-105%, 0, 0);
+        -webkit-transition: transform 0.5s ease;
+      }
 
-            #list0 {
-                //padding-top: 2vh;
-            }
-        </style>
-    </head>
-    <body>
-        <div id="pagetwo">
-            <!-- leaderboard -->
-            <div class="child-two">
-                <div id="headerpagetwo">Checking Blindgolfer</div>
-                <div id="list0"></div>
-                <div id="list1"></div>
-                <div id="list2"></div>
-                <div id="list3"></div>
-                <div id="list4"></div>
-                <div id="list5"></div>
-                <div id="list6"></div>
-                <div id="list7"></div>
-                <div id="list8"></div>
-                <div id="list9"></div>
-                <div id="list10"></div>
-                <div id="list11"></div>
-                <div id="list12"></div>
-                <div id="list13"></div>
-                <div id="list14"></div>
-                <div id="list15"></div>  
-            </div>
-        </div>
+      .teamhcps {
+        width: 90%;
+        height: calc(100lvh / 21);
+        margin-left: 5%;
+        margin-top: 1%;
+        margin-bottom: 1%;
+        padding-left: 5vw;
+        background: rgba(105, 105, 105, 0.8);
+        box-shadow: 0 3px 5px black;
+        display: flex;
+        align-items: center;
+        transition-property: top;
+        /* how fast ? */
+        transition-duration: 500ms;
+        border-radius: 5px; //10px;
+        transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+  
+
+      .namehcps {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: left;
+        font-size: 2.5lvh;
+        font-weight: 400;
+      }
+
+    
+
+      @keyframes fade-in {
+        from {
+          opacity: 0%;
+          scale: 0.2;
+        }
+
+        to {
+          opacity: 100%;
+          scale: 1;
+        }
+      }
+
+      /* DivTable.com */
+      .container {
+        width: 100vw;
+        height: 40lvh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        background: navy;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        align-content: center;
+      }
+
+      .flex {
+        min-height: 60pt;
+      }
+
+      @keyframes loading {
+        0% {
+          width: 50pt;
+          height: 50pt;
+          margin-top: 0;
+        }
+
+        25% {
+          height: 4pt;
+          margin-top: 23pt;
+        }
+
+        50% {
+          width: 4pt;
+        }
+
+        75% {
+          width: 50pt;
+        }
+
+        100% {
+          width: 50pt;
+          height: 50pt;
+          margin-top: 0;
+        }
+      }
+
+      .loader {
+        width: 50pt;
+        height: 50pt;
+        border-radius: 100%;
+        border: cyan 4pt solid;
+        margin-left: auto;
+        margin-right: auto;
+        background-color: transparent;
+        animation: loading 1s infinite;
+      }
+
+      .load-text {
+        padding-top: 15px;
+        text-align: center;
+        font-size: 3lvh;
+        color: cyan;
+      }
+
+      #warning {
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: indigo;
+        width: 100vw;
+        height: 100vh;
+        z-index: 999;
+        text-align: center;
+        color: white;
+        padding-top: 40vh;
+        font-size: 6vh;
+        font-family: 'Kalam';
+      }
+    </style>
+  </head>
+  <body>
+    <div id="mainpageleft"></div>
+    <div id="mainpage">
+      <div id="createleaderboarditems">
+        <!-- this is overwritten on start -->
+        
+        
+        
+        
+        
         <div style="margin-top: 8px"></div>
 
         <!-- spacer -->
         <div class="spacer1vh"></div>
-        <script>
-            //=================================================================================
+        
+        
+        
+        
+        
+        <div class="container">
+          <div class="flex">
+            <div class="loader"></div>
+          </div>
+          <div class="load-text">Loading...</div>
+        </div>
+        <!-- end of this is overwritten on start -->
+      </div>
+    </div>
+    <div style="margin-top: 8px"></div>
+    <!-- popup stats panel -->
+
+    <!-- spacer -->
+    <div class="spacer1lvh"></div>
+
+    <div id="warning">Not available in landscape orientation</div>
+
+    <script>
+      //=================================================================================
+      // this runs on startup or reload
+      //
+      //=================================================================================
+      // Detect whether device supports orientationchange event, otherwise fall back to
+      // the resize event.
+      var supportsOrientationChange = "onorientationchange" in window,
+        orientationEvent = supportsOrientationChange ? "orientationchange" : "resize";
+      window.addEventListener(
+        orientationEvent,
+        function() {
+          if (window.orientation == 0) {
+            document.getElementById("warning").style.display = "none";
+          } else if (window.orientation == 90 || window.orientation == -90) {
+            document.getElementById("warning").style.display = "block";
+          }
+        },
+        false
+      );
+      // prevent default img menu of options
+      //document.addEventListener("contextmenu", (event) => {
+      //    event.preventDefault();
+      //});
+      // declare global variables
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      var data;
+      var getDataRetryCount = 0;
+      //===========================
+      // this code runs at startup
+      //===========================
+      getData();
+      //=============================================================
+      // functions - run when called
+      //=============================================================
+      //=============================================================
+      // async function getData()
+      // - gets results data
+      //=============================================================
+      //=================================================================================
             // this runs on startup or reload
             //
             //=================================================================================
@@ -150,7 +320,7 @@
                         throw new Error(`Response status: ${dataStream.status}`);
                     } else {
                         data = await dataStream.json();
-                        today = data[0].blindgolfer;
+                        today = data[0].day;
                         // don't need blank players
                         data = data.filter(function (el) {
                             return el.list !== "";
@@ -165,44 +335,16 @@ console.log(data);
 
 
 
-                        for (i = 0; i <= 15; i++) {
-                            if (today == "Saturday") {
-                                document.getElementById("list" + i).innerText = data[i].Saturday;
-                                if (i == 0) {
-                                    document.getElementById("headerpagetwo").innerText = "Saturday Blindgolfer";
-                                }
-                            } else if (today == "Sunday") {
-                                document.getElementById("list" + i).innerText = data[i].Sunday;
-                                if (i == 0) {
-                                    document.getElementById("headerpagetwo").innerText = "Sunday Blindgolfer";
-                                }
-                            } else if (today == "Monday") {
-                                document.getElementById("list" + i).innerText = data[i].Monday;
-                                if (i == 0) {
-                                    document.getElementById("headerpagetwo").innerText = "Monday Blindgolfer";
-                                }
-                            } else if (today == "Tuesday") {
-                                document.getElementById("list" + i).innerText = data[i].Tuesday;
-                                if (i == 0) {
-                                    document.getElementById("headerpagetwo").innerText = "Tuesday Blindgolfer";
-                                }
-                            }  else if (today == "Wednesday") {
-                                document.getElementById("list" + i).innerText = data[i].Wednesday;
-                                if (i == 0) {
-                                    document.getElementById("headerpagetwo").innerText = "Wednesday Blindgolfer";
-                                }
-                            }  else if (today == "Thursday") {
-                                document.getElementById("list" + i).innerText = data[i].Thursday;
-                                if (i == 0) {
-                                    document.getElementById("headerpagetwo").innerText = "Thursday Blindgolfer";
-                                }
-                            }  else if (today == "Friday") {
-                                document.getElementById("list" + i).innerText = data[i].Friday;
-                                if (i == 0) {
-                                    document.getElementById("headerpagetwo").innerText = "Friday Blindgolfer";
-                                }
-                            }
-                         }
+                         
+                               document.getElementById("mainpageleft").innerText = "Blindgolfer for " + today;
+                               
+  
+                         
+                         
+                         useData();
+                         
+                         
+                         
                       }
                 } catch (err) {
                     console.error(err.message);
@@ -220,6 +362,92 @@ console.log(data);
                     }
                 }
             }
-        </script>
-    </body>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    
+      //=============================================================
+      // functions - run when called
+      //=============================================================
+      function useData() {
+        let container = document.getElementById("createleaderboarditems");
+        // empty container
+        container.innerHTML = "";
+        // build screen
+        data.forEach((el, i) => {
+          let box = document.createElement("div");
+          box.id = "box" + i;
+          box.className = "teamhcps";
+          let namehcps = document.createElement("span");
+          namehcps.id = "namehcps" + i;
+          namehcps.className = "namehcps";
+          box.appendChild(namehcps);
+          container.appendChild(box);
+          // fade the initial view
+          box.style.opacity = 0.3;
+          
+          
+        console.log("early each = " + el.list)
+          
+          
+          
+        });
+        var k = 0;
+        // do proper display
+        data.forEach((el, i) => {
+        console.log("each = " + el.list)
+          k++;
+          setTimeout(function() {
+            //console.log("run ... 1", el.hcpplayers, el.hcps);
+            if (el.list !== "") {
+              bodyUpdateHcps(el.list, i);
+            }
+          }, k * 300);
+        });
+        
+      }
+
+      
+
+      function bodyUpdateHcps(namehcps, i) {
+      
+      
+      console.log("in bodyUpdateHcps")
+      
+        // find the correct data
+        //data.find((team) => team.players === namehcps);
+        // find the correct place for the data
+        let AllTeams = Array.from(document.querySelectorAll(".teamhcps"));
+        let element = AllTeams[i];
+        let elementNamehcps = element.querySelector(".namehcps");
+        
+        //if (elementNamehcps.innerHTML == namehcps) {
+          elementNamehcps.innerHTML = namehcps;
+          
+        //}
+        // fade in results
+        element.style.transition = "opacity 0.1s";
+        element.style.opacity = 1;
+      }
+
+      
+    </script>
+  </body>
 </html>
