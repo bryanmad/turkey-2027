@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css?family=Kalam" rel="stylesheet" />
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
-    <style>
+ <style>
       * {
         margin: 0;
         padding: 0;
@@ -71,18 +71,13 @@
       .teams {
         width: 90%;
         height: calc(100lvh / 24);
-        /* 16 players*/
         margin-left: 5%;
         margin-top: 1lvh;
         margin-bottom: 1lvh;
         background: rgba(105, 105, 105, 0.8);
         display: flex;
         align-items: center;
-        transition-property: top;
-        /* how fast ? */
-        transition-duration: 200ms;
         border-radius: 5px; //10px;
-        transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
         border: 2px solid rgba(255, 255, 255, 0.3);
         margin-left: 100%;
         box-shadow: inset 6px 6px 10px 0 rgba(0, 0, 0, 0.2), inset -6px -6px 10px 0 rgba(255, 255, 255, 0.2);
@@ -105,11 +100,7 @@
         box-shadow: 0 3px 5px black;
         display: flex;
         align-items: center;
-        transition-property: top;
-        /* how fast ? */
-        transition-duration: 500ms;
-        border-radius: 5px; //10px;
-        transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        border-radius: 5px;
         border: 2px solid rgba(255, 255, 255, 0.3);
       }
 
@@ -138,7 +129,6 @@
         display: flex;
         text-align: center;
         justify-content: center;
-        //padding-left: 5lvh;
         font-style: italic;
       }
 
