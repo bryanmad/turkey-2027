@@ -47,20 +47,11 @@
                 width: 7.5%;
                 padding-left: 1.5vw;
                 padding-top: 5lvh;
-                //fade-in
                 opacity: 1;
                 animation-name: fade-in;
                 animation-iteration-count: 1;
                 animation-timing-function: ease-in;
                 animation-duration: 2s;
-            }
-
-            tr {
-                text-align: center;
-            }
-
-            td {
-                width: calc(100vw / 6);
             }
 
             .spacer1lvh {
@@ -79,29 +70,19 @@
 
             .teams {
                 width: 90%;
-                /* ================================ */
-                /* ================================ */
-                /* ================================ */
-                /* number 0f players + 5 ???        */
-                /* ================================ */
-                /* ================================ */
-                /* ================================ */
                 height: calc(100lvh / 24); /* 16 players*/
-                //height: calc(100lvh / 17); /* 12 players*/
                 margin-left: 5%;
                 margin-top: 1lvh;
                 margin-bottom: 1lvh;
                 background: rgba(105, 105, 105, 0.8);
-                //box-shadow: 0 3px 5px black;
                 display: flex;
                 align-items: center;
                 transition-property: top;
                 /* how fast ? is */
                 transition-duration: 200ms;
-                border-radius: 5px; //10px;
+                border-radius: 5px;
                 transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
                 border: 2px solid rgba(255, 255, 255, 0.3);
-                //background-clip: padding-box;
                 margin-left: 100%;
                 box-shadow: inset 6px 6px 10px 0 rgba(0, 0, 0, 0.2), inset -6px -6px 10px 0 rgba(255, 255, 255, 0.2);
             }
@@ -112,8 +93,6 @@
                 -webkit-transition: transform 0.5s ease;
             }
 
-           
-
             .playersnamespoints {
                 width: 50%;
                 display: flex;
@@ -122,10 +101,6 @@
                 font-size: 2.5lvh;
                 font-weight: 400;
             }
-
-          
-
-            
 
             .positionspoints {
                 width: 30%;
@@ -137,35 +112,16 @@
                 padding-right: 5vw;
             }
 
-            
-
-          
-
             .playertotalpoints {
                 width: 30%;
-                //visibility: hidden;
                 font-size: 2.5lvh;
                 font-weight: 400;
                 text-align: center;
                 justify-content: center;
             }
 
-           
-
             #toptr {
                 color: cyan;
-            }
-
-          
-            @keyframes expandfrommiddle {
-                from {
-                        scale: 0.1;
-                        opacity: 0%;
-                    }
-                to {
-                        scale: 1;
-                        opacity: 100%;
-                    }
             }
 
             @keyframes fade-in {
@@ -186,39 +142,6 @@
                 to {
                         translate: 0 0;
                 }
-            }
-
-            /* DivTable.com */
-            tr {
-                color: white;
-                background: black;
-                font-size: 2lvh;
-            }
-
-            .static {
-                color: cyan;
-            }
-
-            .bg {
-                font-size: 3lvh;
-            }
-
-            #panel {
-                display: none;
-                position: fixed;
-                top: 0;
-                text-align: center;
-                justify-content: center;
-                height: 100%;
-                width: 100%;
-                left: 0;
-                background: black;
-                color: white;
-                font-family: arial;
-                font-size: 7lvh;
-                border-radius: 5px;
-                padding: 5lvh;
-                padding-top: 20lvh;
             }
 
             .container {
@@ -323,16 +246,10 @@
                 <!-- end of this is overwritten on start -->
             </div>
         </div>
-        <div style="margin-top: 8px"></div>
-        <!-- popup stats panel -->
-        
+        <div style="margin-top: 8px"></div>       
         <!-- spacer -->
         <div class="spacer1lvh"></div>
-
-        <!-- popup panel -->
-        <div id="panel" onclick="closePanel()">The draw for today has not been done.</div>
-
-         <div id="warning">Not available in landscape orientation</div>
+        <div id="warning">Not available in landscape orientation</div>
 
         <script>
             //=================================================================================
@@ -381,7 +298,7 @@
             async function getData() {
                 var url = "https://opensheet.elk.sh/1NJXGls8nRMSZtVL7lalEd2q_E8PTL2c2PE1hV4wMoiY/resultsfinal";
                 try {
-                    console.log("timeout delay = " + (getDataRetryCount * 1000 + 2000));
+                    //console.log("timeout delay = " + (getDataRetryCount * 1000 + 2000));
                     const dataStream = await fetch(url, {
                         signal: AbortSignal.timeout(getDataRetryCount * 1000 + 2000)
                     });
@@ -390,18 +307,11 @@
                     } else {
                         data = await dataStream.json();
                         $("#mainpage").fadeIn(500);
-                        document.getElementById("panel").style.display = "none";
-                        if (data[0].playersnamespoints.length > 0) {
-                          
-
+                        if (data[0].playersnamespoints.length > 0) {                          
                             // don't need blank players
                             data = data.filter(function (el) {
                             return el.playersnamespoints !== "";
-                            });
-
-                          
-
-                            //document.getElementById("panel").style.display = "none";
+                            });                          
                             document.getElementById("mainpageleft").innerText = "Leaderboard for total points";
                             useDataResults();
                         } 
@@ -437,9 +347,6 @@
             //=============================================================
             // functions - run when called
             //=============================================================
-
-            
-
             function useDataResults() {
                 let container = document.getElementById("createleaderboarditems");
                 // empty container
@@ -449,99 +356,55 @@
                     let box = document.createElement("div");
                     box.id = "box" + i;
                     box.className = "teams";
-                    
-                    
                     let positionspoints = document.createElement("span");
                     positionspoints.id = "positionspoints" + i;
-                    positionspoints.className = "positionspoints";  
-                    
+                    positionspoints.className = "positionspoints";                      
                     let playersnamespoints = document.createElement("span");
                     playersnamespoints.id = "playersnamespoints" + i;
                     playersnamespoints.className = "playersnamespoints"; 
-                  
-                    
                     let playertotalpoints = document.createElement("span");
                     playertotalpoints.id = "playertotalpoints" + i;
                     playertotalpoints.className = "playertotalpoints";
-                   
-                    
-                    
-                    
-                   
                     box.appendChild(positionspoints);
                     box.appendChild(playersnamespoints);
                     box.appendChild(playertotalpoints);
-               
-                    container.appendChild(box);
-                    
+                    container.appendChild(box);            
                     // fade the initial view
                     container.style.opacity = 0.3;
                 });
-
                 var k = 0;
-
                 // do proper display
-
                 document.getElementById("createleaderboarditems").style.opacity = 1;
-
                 data.forEach((el, i) => {
                     k++;
-                    setTimeout(function () {
-                        //if (el.players !== "") {
-                        
+                    setTimeout(function () {                        
                         bodyUpdate(el.positionspoints, el.playersnamespoints, el.playertotalpoints, i);
-                        //}
                     }, k * 100);
                 });
-                
             }
 
-            
-
             function bodyUpdate(positionspoints, playersnamespoints, playertotalpoints, i) {
-                //positions++;
-                //temp
-
                 data.find((teams) => teams.names === playersnamespoints);
-                // now sort out positions for same points
                 let AllTeams = Array.from(document.querySelectorAll(".teams"));
-                
-                console.log(AllTeams)
-                
-                
                 let element = AllTeams[i];
                 let elementPositionspoints = element.querySelector(".positionspoints");
                 let elementNames = element.querySelector(".playersnamespoints");
                 let elementpoints = element.querySelector(".playertotalpoints");
-               
-                
                 elementPositionspoints.innerHTML = positionspoints;
                 elementNames.innerHTML = playersnamespoints;
                 elementpoints.innerHTML = playertotalpoints;
-             
-                
-         
-                
-               
                 // fade in results
                 elementPositionspoints.style.opacity = 0;
                 elementNames.style.opacity = 0;
                 elementpoints.style.opacity = 0;
-         
                 elementPositionspoints.style.transition = "opacity 3s";
                 elementNames.style.transition = "opacity 3s";
                 elementpoints.style.transition = "opacity 3s";
-             
-                
                 elementPositionspoints.style.opacity = 1;
                 elementNames.style.opacity = 1;
                 elementpoints.style.opacity = 1;
-          
-
                 element.classList.add("animate");
-            }
-
-            
+            }  
         </script>
     </body>
 </html>
