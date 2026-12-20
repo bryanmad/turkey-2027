@@ -80,34 +80,7 @@ height: 10vh;
                    	/* end of dropdown */
 
 
-                   	/* highlights selected player */
-
-                   	.highlight {
-                   		color: white;
-                   		background: dodgerBlue;
-                   	}
-
-                   	.scorelow {
-                   		font-size: 4vh;
-                   		color: lime;
-                   		display: inline-block;
-                   		border: 1px solid Gray;
-                   		text-align: center;
-                   		font-family: Arial, Helvetica, sans-serif;
-                   		border-radius: 5px;
-                   	}
-                   	/* highlights keyboard score pressed */
-
-                   	.scorehigh {
-                   		font-size: 4vh;
-                   		color: white;
-                   		display: inline-block;
-                   		border: 5px solid Gray;
-                   		text-align: center;
-                   		font-family: Arial, Helvetica, sans-serif;
-                   		border-radius: 5px;
-                   		background: dodgerBlue;
-                   	}
+                   	
 
                    	#popuppanel {
                    		background-color: #ddd;
@@ -178,21 +151,9 @@ height: 10vh;
                        #hole2,
                        #hole3,
                        #hole4,
-                       #hole5,
-                       #hole6,
-                       #hole7,
-                       #hole8,
-                       #hole9,
-                       #hole10,
-                       #hole11,
-                       #hole12,
-                       #hole13,
-                       #hole14,
-                       #hole15,
-                       #hole16,
-                       #hole17,
-                       #hole18 {
+                       #hole5 {
                            color: cyan;
+                           font-size: 3vh;
                        }
 
                        #mainscreenpoints ,
@@ -205,11 +166,7 @@ height: 10vh;
                        #score2,
                        #score3,
                        #score4,
-                       #score5,
-                       #score6,
-                       #score7,
-                       #score8,
-                       #score9 {
+                       #score5 {
                            //margin: 3vh;
                            width: calc(100vw / 3);
                            color: lime;
@@ -220,33 +177,7 @@ height: 10vh;
 
                        }
 
-                      #acceptpanel, #statspanel {
-                          display: none;
-                          position: fixed;
-                          //top: 20vh;
-
-                          bottom: 5vh;
-                          //left: 2vw;
-                          //right: 20vw;
-
-                        border: 1px silver solid;
-                          background: black;
-                          color: white;
-                          font-size: 4vw;
-                          padding: 5vw;
-                          border-radius: 5px;
-                          text-align: center;
-
-                          margin-left: 14vw;
-                          //margin-right: 5vw;
-                          //margin: auto;
-                          //width: 80vw;
-                          //height: 40vh;
-
-                          //opacity: 1;
-
-                      }
-
+                      
                    .button1 {
                        width: 25vw;
                        height: 10vh;
@@ -261,6 +192,7 @@ height: 10vh;
             
 #strokes1, #strokes2, #strokes3, #strokes4, #strokes5 {
 color: white;
+font-size: 5vh;
 }
 
 
@@ -370,8 +302,9 @@ color: white;
   display: block;
   text-align: center;
   font-size: 5vh;
-  color: gray;
+  color: cyan;
   font-weight: 400;
+  opacity: 30%;
 }
 
 
@@ -479,23 +412,8 @@ text-align: center;
 
         
 
-        
-
-        <!-- spacer -->
-        <div class="spacer1vh"></div>
-
-        <!-- popup accept panel -->
-        <div id="acceptpanel">
-            <span id="playerx"></span>
-            <br /><br />
-
-            Accept to save or Reject to re-edit.
-            <br /><br />
-            <button class="button1" onclick="rejectButton()">Reject</button>
-            <button class="button1" onclick="acceptButton()">Accept</button>
-        </div>
-
-        <!-- numbers grid -->
+       
+    
         <div id="mainscreen">
             <table class="table" border="1" style="height: 10%; width: 100%">
                 <tbody>
