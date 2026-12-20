@@ -1,0 +1,946 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="ie=edge" http-equiv="X-UA-Compatible" />
+    <link href="originalgolf.svg" rel="icon" type="image/x-icon" />
+    <link rel="apple-touch-icon" sizes="180x180" href="originalgolf.svg" />
+    <title>turkey2027</title>
+    <link href="https://fonts.googleapis.com/css?family=Kalam" rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        width: 100vw;
+      }
+
+      body {
+        overflow: hidden;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 2lvh;
+        background: navy;
+      }
+
+
+xxxdiv {
+  position: absolute;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* dropdown */
+
+                   	#dropbtn {
+                   		color: white;
+                   		background: black;
+                   		height: 100%;
+                     width:100%;
+                   		display: flex;
+                   		justify-content: center;
+                   		align-items: center;
+                   		border-radius: 10px;
+                     border: 5px solid gray;
+                   	}
+
+                   	.dropdown, .statsdropdown {
+                   		position: relative;
+                   		display: inline-block;
+                   	}
+
+                   	.dropdown-content, .statsdropdown-content {
+                      		display: none;
+                   		position: absolute;
+                   		background-color: black;
+                   		min-width: 160px;
+                   		overflow: auto;
+                   		z-index: 1;
+                   		border-radius: 5px;
+                   		box-shadow: 10px 10px 25px black;
+                   		max-height: 85vh;
+                   	}
+
+                   	.dropdown-content a, .statsdropdown-content a {
+                   		color: black;
+                   		font-size: 4vh;
+                   		background: whiteSmoke;
+                   		padding: 9px 16px;
+                   		text-decoration: none;
+                   		display: block;
+                   		border: 1px solid gray;
+                   		border-radius: 5px;
+                   	}
+
+                   	.show {
+                   		display: block;
+                   	}
+                   	/* end of dropdown */
+
+
+                   	/* highlights selected player */
+
+                   	.highlight {
+                   		color: white;
+                   		background: dodgerBlue;
+                   	}
+
+                   	.scorelow {
+                   		font-size: 4vh;
+                   		color: lime;
+                   		display: inline-block;
+                   		border: 1px solid Gray;
+                   		text-align: center;
+                   		font-family: Arial, Helvetica, sans-serif;
+                   		border-radius: 5px;
+                   	}
+                   	/* highlights keyboard score pressed */
+
+                   	.scorehigh {
+                   		font-size: 4vh;
+                   		color: white;
+                   		display: inline-block;
+                   		border: 5px solid Gray;
+                   		text-align: center;
+                   		font-family: Arial, Helvetica, sans-serif;
+                   		border-radius: 5px;
+                   		background: dodgerBlue;
+                   	}
+
+                   	#popuppanel {
+                   		background-color: #ddd;
+                   		font-size: 3vh;
+                   		display: inline-block;
+                   		border-radius: 3px;
+                   		border: 1px solid #aaa;
+                   		padding: 10px;
+                   		margin: 5vw;
+                   		text-align: center;
+                   		width: 80vw;
+
+                   		cursor: pointer;
+                   	}
+                   	/* hide forms */
+
+                   	#my-response-iframe,
+                   	#my-form {
+                   		display: none;
+                   	}
+                   	/* */
+
+                   	.child-one {
+                   		height: 7vh;
+                   		font-size: 3vh;
+
+                     display: flex;
+                   	}
+
+                   
+
+
+                   
+                  
+
+                   	.submit {
+                   		font-size: 100%;
+                   		color: white;
+                   		//background: dodgerBlue;
+                   		height: 100%;
+                   		line-height: 10vh;
+                   		text-align: center;
+                   	}
+
+
+
+
+                   	#sending {
+                   		position: relative;
+                   		background: black;
+                   	}
+
+
+
+                       tr {
+                           text-align: center;
+                       }
+                       td {
+                           width: calc(100vw/6);
+                           height: 7vh;
+                       }
+                       .head {
+                           font-size: 2vh;
+                       }
+
+                       #hole1,
+                       #hole2,
+                       #hole3,
+                       #hole4,
+                       #hole5,
+                       #hole6,
+                       #hole7,
+                       #hole8,
+                       #hole9,
+                       #hole10,
+                       #hole11,
+                       #hole12,
+                       #hole13,
+                       #hole14,
+                       #hole15,
+                       #hole16,
+                       #hole17,
+                       #hole18 {
+                           color: cyan;
+                       }
+
+                       #mainscreenpoints ,
+                       #back9points {
+                           border: 1px solid cyan;
+                       }
+
+
+                       #score1,
+                       #score2,
+                       #score3,
+                       #score4,
+                       #score5,
+                       #score6,
+                       #score7,
+                       #score8,
+                       #score9 {
+                           //margin: 3vh;
+                           width: calc(100vw / 3);
+                           color: lime;
+                           border-radius: 10px;
+                           border: 5px solid gray;
+                           height:12vh;
+                           font-size: 10vw;
+
+                       }
+
+                      #acceptpanel, #statspanel {
+                          display: none;
+                          position: fixed;
+                          //top: 20vh;
+
+                          bottom: 5vh;
+                          //left: 2vw;
+                          //right: 20vw;
+
+                        border: 1px silver solid;
+                          background: black;
+                          color: white;
+                          font-size: 4vw;
+                          padding: 5vw;
+                          border-radius: 5px;
+                          text-align: center;
+
+                          margin-left: 14vw;
+                          //margin-right: 5vw;
+                          //margin: auto;
+                          //width: 80vw;
+                          //height: 40vh;
+
+                          //opacity: 1;
+
+                      }
+
+                   .button1 {
+                       width: 25vw;
+                       height: 10vh;
+                       text-align: center;
+                       //padding: 2vw;
+                      font-size: 4vw;
+                       border-radius: 5px;
+                       //margin: 5vw;
+                       background: silver;
+                   }
+
+            
+#strokes1, #strokes2, #strokes3, #strokes4, #strokes5 {
+color: white;
+}
+
+
+
+.buttons {
+width: calc(96vw / 3);
+height: 10vh;
+font-size: 7vw;
+background: black;
+border-radius: 10px;
+border: 5px solid gray;
+color: white;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   /* for each day */
+                   #createplayerlist {
+                       text-align: center;
+                       color: white;
+                       font-size: 4vh;
+                       height: auto;
+                       display: block;
+                   }
+
+                   .team {
+                       //position: absolute;
+                       width: 90%;
+                       height: 5vh;
+                       margin-left: 5%;
+                       margin-top: 2%;
+                       margin-bottom: 2%;
+                       background: rgba(105, 105, 105, 0.8);
+                       box-shadow: 0 3px 5px black;
+                       display: flex;
+                       align-items: center;
+                       transition-property: top;
+                       transition-duration: 1500ms;
+                       border-radius: 10px;
+                       transition-timing-function: cubic-bezier(
+                           0.68,
+                           -0.55,
+                           0.265,
+                           1.55
+                       );
+                       border: 4px solid rgba(255, 255, 255, 0.3);
+                       background-clip: padding-box;
+                   }
+
+                   .name {
+                       //height: 50%;
+                       width: 30%;
+                       display: flex;
+                       align-items: center;
+                       justify-content: left;
+                       font-size: 1.3rem;
+                       color: white;
+                       font-weight: 400;
+                       text-transform: capitalize;
+                   }
+
+                   .scores {
+                       //height: 50%;
+                       width: 12%;
+                       font-size: 1.3rem;
+                       color: white;
+                       font-weight: 400;
+                       display: flex;
+                       text-align: center;
+                       justify-content: center;
+                   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#rangeValue {
+  position: relative;
+  display: block;
+  text-align: center;
+  font-size: 5vh;
+  color: gray;
+  font-weight: 400;
+}
+
+
+.xrange1::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 5vh;
+    height: 5vh;
+    border-radius: 50%;
+    background: lime;
+    cursor: pointer;
+    border: 4px solid gray;
+    //box-shadow: -407px 0 0 400px cyan;
+}
+
+.range1, .range2 {
+  width: 93vw;
+  height: 5vh;
+  -webkit-appearance: none;
+  background: navy;
+  outline: none;
+  border-radius: 15px;
+  overflow: hidden;
+  //box-shadow: inset 0 0 5px rgba(0, 0, 0, 1);
+margin-bottom: 5vh;
+margin-left:2vw;
+
+
+}
+.range1 {
+margin-bottom:0;
+}
+
+.range2::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 5vh;
+    height: 5vh;
+    border-radius: 50%;
+    background: cyan;
+    cursor: pointer;
+    border: 4px solid gray;
+    //box-shadow: -407px 0 0 400px cyan;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.box {
+
+}
+
+outerbox {
+
+}
+
+.spacer {
+    padding-bottom: 20vh;
+    width: 100%;
+}
+
+.sliderbox {
+    border: 3px solid gray;
+}
+
+
+
+.num {
+display: inline-block;
+width: 8.7vw;
+height: 5vh;
+line-height: 5vh;
+border: 1px solid cyan;
+color: white;
+text-align: center;
+}
+
+
+
+
+</style>
+
+
+
+
+
+    </head>
+    <body>
+        <div id="selectplayer">
+            <!-- scoreentry -->
+            <div class="child-one">
+                <div onclick="toggleDropdown()" class="dropbtn" id="dropbtn">select player</div>
+
+                <div id="playersDropdown" class="dropdown-content"></div>
+            </div>
+        </div>
+
+        
+
+        
+
+        <!-- spacer -->
+        <div class="spacer1vh"></div>
+
+        <!-- popup accept panel -->
+        <div id="acceptpanel">
+            <span id="playerx"></span>
+            <br /><br />
+
+            Accept to save or Reject to re-edit.
+            <br /><br />
+            <button class="button1" onclick="rejectButton()">Reject</button>
+            <button class="button1" onclick="acceptButton()">Accept</button>
+        </div>
+
+        <!-- numbers grid -->
+        <div id="mainscreen">
+            <table class="table" border="1" style="height: 10%; width: 100%">
+                <tbody>
+                    <tr>
+                        <td id="hole1" onclick="resethole(this.id)">score</td>
+                        <td id="strokes1">0</td>
+                    </tr>
+                    <tr>
+                        <td id="hole2" onclick="resethole(this.id)">countback 9</td>
+                        <td id="strokes2">0</td>
+                    </tr>
+                    <tr>
+                        <td id="hole3" onclick="resethole(this.id)">countback 6</td>
+                        <td id="strokes3">0</td>
+                    </tr>
+                    <tr>
+                        <td id="hole4" onclick="resethole(this.id)">countback 3</td>
+                        <td id="strokes4">0</td>
+                    </tr>
+                    <tr>
+                        <td id="hole5" onclick="resethole(this.id)">countback 1</td>
+                        <td id="strokes5">0</td>
+                    </tr>
+                </tbody>
+            </table>
+            <!-- spacer -->
+
+            <div class="spacer1vh"></div>
+            
+           
+          
+            
+           
+
+</section>
+            
+            
+            
+
+            
+        </div>
+        <!--end of front 9 -->
+        
+       <!--
+     https://docs.google.com/forms/d/e/1FAIpQLSeabMfNlyrkFbnjhoI6aCh1aJD8D0gMAgig3nNKaAHxunYTcQ/viewform?usp=pp_url
+     &entry.693174004=n
+     &entry.620915683=s
+     &entry.1693107131=d
+     &entry.2003386189=9
+     &entry.674343360=6
+     &entry.198561045=3
+     &entry.843506492=1
+     
+     
+     
+     
+     https://docs.google.com/forms/d/e/1FAIpQLSeabMfNlyrkFbnjhoI6aCh1aJD8D0gMAgig3nNKaAHxunYTcQ/viewform?usp=pp_url
+     &entry.693174004=n
+     &entry.620915683=s
+     &entry.1693107131=d
+     &entry.2003386189=9
+     &entry.674343360=6
+     &entry.198561045=3
+     &entry.843506492=1
+     
+     
+       -->
+        
+
+        <form
+            action="https://docs.google.com/forms/d/e/1FAIpQLSeabMfNlyrkFbnjhoI6aCh1aJD8D0gMAgig3nNKaAHxunYTcQ/formResponse"
+            id="my-form"
+            method="post"
+            name="my-form"
+            target="my-response-iframe">
+            <!-- name -->
+            <input id="mx693174004" name="entry.693174004" type="text" value="default" />
+            <!-- score -->
+            <input id="mx620915683" name="entry.620915683" type="text" value="default" />
+            <!-- day -->
+            <input id="mx1693107131" name="entry.1693107131" type="text" value="default" />
+            <!-- c9 -->
+            <input id="mx2003386189" name="entry.2003386189" type="text" value="default" />
+            <!-- c6 -->
+            <input id="mx674343360" name="entry.674343360" type="text" value="default" />
+            <!-- c3 -->
+            <input id="mx198561045" name="entry.198561045" type="text" value="default" />
+            <!-- c1 -->
+            <input id="mx843506492" name="entry.843506492" type="text" value="default" />
+            
+
+            <input type="submit" />
+        </form>
+        <!-- google iframe inserted here - invisible -->
+        <iframe
+            title="roundinput"
+            height="0"
+            id="my-response-iframe"
+            name="my-response-iframe"
+            src="https://docs.google.com/forms/d/e/1FAIpQLSeabMfNlyrkFbnjhoI6aCh1aJD8D0gMAgig3nNKaAHxunYTcQ/viewform?embedded=true"
+            width="0">
+        </iframe>
+
+       
+  
+  
+  
+  
+  
+    <div class="sliderbox">
+        <span id="rangeValue">0</span>
+        <Input class="range1" id="range1" type="range" name "" value="0" min="0" max="90" step="10" onInput="rangeSlide1(this.value)" onmousemove="rangeSlide1(this.value)"></Input>
+
+
+
+<div id="nums">
+<span class="num">0</span>
+<span class="num">1</span>
+<span class="num">2</span>
+<span class="num">3</span>
+<span class="num">4</span>
+<span class="num">5</span>
+<span class="num">6</span>
+<span class="num">7</span>
+<span class="num">8</span>
+<span class="num">9</span>
+</div>
+
+
+        <Input class="range2" id="range2" type="range" name "" value="0" min="0" max="9" step="1" onInput="rangeSlide2(this.value)" onmousemove="rangeSlide2(this.value)"></Input>
+
+    </div>
+
+  <button id="submit" class="buttons" onclick="submitForm()">submit</button>
+
+    <script type="text/javascript">
+    var currentones = 0;
+    var currenttens = 0;
+    var selected = "hole1";
+    var arrOptions = [];
+    var data;
+
+          var currentday;
+    
+    
+    dd = new Date();
+    day = dd.getDay();
+    //date = dd.getDate();
+    //month = dd.getMonth();
+    days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    //months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+          //============================================
+         
+    //fullday = days[day] + " " + date + " " + months[month];
+    currentday = days[day];
+    
+    
+     //===========================
+          // this code runs at startup
+          //===========================
+          //change wording to show downloading, change back when complete
+          document.getElementById("dropbtn").innerText = "searching ...";
+          getData4Dropdown();
+
+          // need to set up a couple of arrays from the data in google sheets
+          async function getData4Dropdown() {
+          	datastream = await fetch("https://opensheet.elk.sh/1M3WzfRQsm-0d6I7VV_a8aEz-t5gv7Cgs3lVIs_WoOLc/hcps");
+
+          	if (!datastream.ok) {
+          		const message = `An error has occured: ${datastream.status}`;
+          		//throw new Error(message);
+          		alert("error: " + message);
+          	} else {
+          		var resultsarray = await datastream.json();
+          		// split into separate arrays
+          		arrPlayersDropdown = resultsarray.map((d) => d.players);
+          		arrHcpsDropdown = resultsarray.map((d) => d.hcps);
+
+          		// remove null items
+          		arrPlayersDropdown = arrPlayersDropdown.filter(function(el) {
+          			return el != null;
+          		});
+          		arrHcpsDropdown = arrHcpsDropdown.filter(function(el) {
+          			return el != null;
+          		});
+
+          		// remove empty items
+          		arrPlayersDropdown = arrPlayersDropdown.filter(function(el) {
+          			return el != "";
+          		});
+          		arrHcpsDropdown = arrHcpsDropdown.filter(function(el) {
+          			return el != "";
+          		});
+
+          		// put correct wording back - signifies download completed
+          		document.getElementById("dropbtn").innerText = "select player";
+
+          		start();
+          	}
+          }
+
+          //=============================================================
+          //=============================================================
+          // function start()
+          // - initialise everything and do checks etc.
+          //=============================================================
+          function start() {
+          	// create options array for dropdown
+          	for (var i = 0; i < arrPlayersDropdown.length; i++) {
+          		x = arrPlayersDropdown[i];
+          		arrOptions.push([x, 0]);
+          	}
+
+          	// create player dropdown
+          	var select = document.getElementById("playersDropdown");
+          	// this is what is created
+          	//<a id="myLink1" href="#" onclick='dropSelected(this.innerText);return false;'>Graham Airey</a>
+          	//
+          	for (var i = 0; i < arrOptions.length; i++) {
+          		var el = document.createElement("a");
+          		el.id = "myLink" + i;
+          		el.setAttribute("onclick", "dropSelected(this.innerText);return false;");
+          		el.setAttribute("href", "#");
+          		el.innerText = arrOptions[i][0];
+          		select.appendChild(el);
+          	}
+          } // end function start()
+
+          // Close the dropdown if the user clicks outside of it
+          window.onclick = function(event) {
+          	if (!event.target.matches(".dropbtn")) {
+          		var dropdowns = document.getElementsByClassName("dropdown-content");
+          		var i;
+          		for (i = 0; i < dropdowns.length; i++) {
+          			var openDropdown = dropdowns[i];
+          			if (openDropdown.classList.contains("show")) {
+          				openDropdown.classList.remove("show");
+          			}
+          		}
+          	}
+          };
+
+          //=============================================================
+          // functions - run when called
+          //=============================================================
+
+          //=============================================================
+          // function dropSelected(playerName)
+          // - selects player
+          //=============================================================
+          // name selected, do stuff
+          function dropSelected(playerName) {
+          	//console.log(playerName)
+
+          	// retrieve dropdown info
+          	for (var k = 0; k < arrPlayersDropdown.length; k++) {
+          		if (arrPlayersDropdown[k] == playerName) {
+          			//found = true;
+          			//pos = k;
+          			hcp = arrHcpsDropdown[k];
+          			player1hcp = Math.round(hcp);
+          			player1name = playerName;
+          			// change "select player to course
+          			document.getElementById("dropbtn").innerText =
+          				player1name + " " + player1hcp + ":  " + currentday; //  days[day];
+          		}
+          	}
+
+          	// close dropdown
+          	var dropdowns = document.getElementsByClassName("dropdown-content");
+          	var i;
+          	for (i = 0; i < dropdowns.length; i++) {
+          		var openDropdown = dropdowns[i];
+          		if (openDropdown.classList.contains("show")) {
+          			openDropdown.classList.remove("show");
+          		}
+          	}
+
+          	
+          	//document.getElementById("hole1").style.color = "black";
+          	//document.getElementById("hole1").style.background = "lime";
+          	
+          	 document.getElementById("range1").value = 0;
+  document.getElementById("range1").dispatchEvent(new Event('input', { bubbles: true }));
+    document.getElementById("range2").value = 0;
+  document.getElementById("range2").dispatchEvent(new Event('input', { bubbles: true }));
+    
+          	
+          	
+
+          	
+          }
+          //=============================================================
+          // function toggleDropdown()
+          // - show player name choices
+          //=============================================================
+          function toggleDropdown() {
+          	// When the user clicks on the button, toggle between hiding and showing the dropdown content
+          	console.log("in toggleDropdown")
+          	document.getElementById("playersDropdown").classList.toggle("show");
+          }
+    
+     
+    
+    
+    function resethole(id) {
+    selected = id;
+    // reset colors
+    for (i=1; i<=5; i++){
+       document.getElementById("hole" + i).style.background = "navy";
+       document.getElementById("strokes" + i).style.background = "navy";
+    }
+    document.getElementById(selected).style.background = "gray";
+    document.getElementById(selected.replace("hole","strokes")).style.background = "gray";
+    console.log(parseInt(currenttens) + parseInt(currentones))
+    //document.getElementById(selected.replace("hole","strokes")).innerText = parseInt(currenttens) + parseInt(currentones);
+    
+    // reset to zero
+    document.getElementById("range1").value = 0;
+  document.getElementById("range1").dispatchEvent(new Event('input', { bubbles: true }));
+    document.getElementById("range2").value = 0;
+  document.getElementById("range2").dispatchEvent(new Event('input', { bubbles: true }));
+    
+    
+    }
+    
+    
+    
+    
+    
+    
+    
+    // 10's
+        function rangeSlide1(value) {
+          currentones = value;
+            document.getElementById('rangeValue').innerHTML = parseInt(currenttens) + parseInt(currentones);
+document.getElementById(selected.replace("hole","strokes")).innerText = parseInt(currenttens) + parseInt(currentones);
+        }
+    // units
+        function rangeSlide2(value) {
+          currenttens = value;
+            document.getElementById('rangeValue').innerHTML = parseInt(currenttens) + parseInt(currentones);
+document.getElementById(selected.replace("hole","strokes")).innerText = parseInt(currenttens) + parseInt(currentones);
+        }
+        
+           //=============================================================
+          // function submitForm()
+          // - send info from HTML form to google form
+          //=============================================================
+          function submitForm() {
+          	// player name
+          	document.getElementById("mx693174004").value = player1name;
+          	// score
+          	document.getElementById("mx620915683").value = document.getElementById("strokes1").innerText;
+          	// day
+          	document.getElementById("mx1693107131").value = currentday; //days[day];
+          	
+          	// cb9
+          	document.getElementById("mx2003386189").value = document.getElementById("strokes2").innerText;
+          	// cb6
+          	document.getElementById("mx674343360").value = document.getElementById("strokes3").innerText;
+          	// cb3
+          	document.getElementById("mx198561045").value = document.getElementById("strokes4").innerText;
+          	// cb1
+          	document.getElementById("mx843506492").value = document.getElementById("strokes5").innerText;
+          	
+    /*
+    
+    
+  
+     
+     https://docs.google.com/forms/d/e/1FAIpQLSeabMfNlyrkFbnjhoI6aCh1aJD8D0gMAgig3nNKaAHxunYTcQ/viewform?usp=pp_url
+     &entry.693174004=n
+     &entry.620915683=s
+     &entry.1693107131=d
+     &entry.2003386189=9
+     &entry.674343360=6
+     &entry.198561045=3
+     &entry.843506492=1
+     
+     
+    
+    */   
+       
+       
+       
+       
+   
+
+          	//===== submit data ==========
+          	//============================
+          	document.forms[0].submit();
+          	//   document.getElementById("submit").innerText = "submit done";
+          	// vibrate if android phone or "pop" for anything else
+          	const canVibrate = window.navigator.vibrate;
+          	if (canVibrate) {
+          		window.navigator.vibrate(50);
+          	}
+
+          	setTimeout(function() {
+          		location.reload();
+          	}, 500);
+          }
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </script>
+</body>
+
+</html>
