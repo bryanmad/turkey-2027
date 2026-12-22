@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="ie=edge" http-equiv="X-UA-Compatible" />
+    <link href="originalgolf.svg" rel="icon" type="image/x-icon" />
+    <link rel="apple-touch-icon" sizes="180x180" href="originalgolf.svg" />
+    <title>turkey2027</title>
+    <link href="https://fonts.googleapis.com/css?family=Kalam" rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        width: 100vw;
+      }
+
+      body {
+        overflow: hidden;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 2lvh;
+        background: navy;
+      }
+
+      #mainpage {
+        background: navy;
+        width: 92.5%;
+        overflow: hidden;
+        max-width: 100%;
+        float: left;
+        text-align: left;
+        color: white;
+        height: auto;
+      }
+
+      #mainpageleft {
+        writing-mode: vertical-lr;
+        float: left;
+        color: dodgerBlue;
+        width: 7.5%;
+        padding-left: 1vw;
+        padding-top: 5lvh;
+        opacity: 1;
+        animation-name: fade-in;
+        animation-iteration-count: 1;
+        animation-timing-function: ease-in;
+        animation-duration: 2s;
+        font-size: 3lvh;
+      }
+
+      .spacer1lvh {
+        display: flex;
+        padding: 1lvh;
+      }
+
+      /* for each day */
+      #createleaderboarditems {
+        text-align: center;
+        color: white;
+        font-size: 2.5lvh;
+        height: auto;
+        display: block;
+      }
+
+      .team {
+        width: 90%;
+        height: calc(100lvh / 24);
+        margin-left: 5%;
+        margin-top: 1lvh;
+        margin-bottom: 1lvh;
+        background: rgba(105, 105, 105, 0.8);
+        display: flex;
+        align-items: center;
+        transition-property: top;
+        /* how fast ? */
+        transition-duration: 200ms;
+        border-radius: 5px;
+        transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        margin-left: 100%;
+        box-shadow: inset 6px 6px 10px 0 rgba(0, 0, 0, 0.2), inset -6px -6px 10px 0 rgba(255, 255, 255, 0.2);
+      }
+
+      /* how fast it slides in */
+      .animate {
+        transform: translate3d(-105%, 0, 0);
+        -webkit-transition: transform 0.5s ease;
+      }
+
+     
+
+     
+
+      .namemoney {
+        width: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: left;
+        font-size: 2.5lvh;
+        font-weight: 400;
+        padding-left: 10vw;
+      }
+
+      .money {
+        width: 30%;
+        font-size: 2lvh;
+        font-weight: 400;
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        //padding-left: 5vw;
+        font-style: italic;
+      }
+
+      
+      .pos {
+        width: 20%;
+        font-size: 2.5lvh;
+        font-weight: 400;
+        display: flex;
+        text-align: center;
+        justify-content: right;
+        //padding-left: 5lvh;
+      }
+
+     
+      
+
+      @keyframes fade-in {
+        from {
+          opacity: 0%;
+          scale: 0.2;
+        }
+
+        to {
+          opacity: 100%;
+          scale: 1;
+        }
+      }
+
+      /* DivTable.com */
+      .container {
+        width: 100vw;
+        height: 40lvh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        background: navy;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        align-content: center;
+      }
+
+      .flex {
+        min-height: 60pt;
+      }
+
+      @keyframes loading {
+        0% {
+          width: 50pt;
+          height: 50pt;
+          margin-top: 0;
+        }
+
+        25% {
+          height: 4pt;
+          margin-top: 23pt;
+        }
+
+        50% {
+          width: 4pt;
+        }
+
+        75% {
+          width: 50pt;
+        }
+
+        100% {
+          width: 50pt;
+          height: 50pt;
+          margin-top: 0;
+        }
+      }
+
+      .loader {
+        width: 50pt;
+        height: 50pt;
+        border-radius: 100%;
+        border: cyan 4pt solid;
+        margin-left: auto;
+        margin-right: auto;
+        background-color: transparent;
+        animation: loading 1s infinite;
+      }
+
+      .load-text {
+        padding-top: 15px;
+        text-align: center;
+        font-size: 3lvh;
+        color: cyan;
+      }
+
+      #warning {
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: indigo;
+        width: 100vw;
+        height: 100vh;
+        z-index: 999;
+        text-align: center;
+        color: white;
+        padding-top: 40vh;
+        font-size: 6vh;
+        font-family: 'Kalam';
+      }
+    </style>
+  </head>
+  <body>
+    <div id="mainpageleft"></div>
+    <div id="mainpage">
+      <div id="createleaderboarditems">
+        <!-- this is overwritten on start -->
+        <div class="container">
+          <div class="flex">
+            <div class="loader"></div>
+          </div>
+          <div class="load-text">Loading...</div>
+        </div>
+        <!-- end of this is overwritten on start -->
+      </div>
+    </div>
+    <div style="margin-top: 8px"></div>
+    <!-- popup stats panel -->
+
+    <!-- spacer -->
+    <div class="spacer1lvh"></div>
+
+    <div id="warning">Not available in landscape orientation</div>
+
+    <script>
+    var ll="";
+    var leaderboard = [];
+    var oldpos = 0;
+    
+      //=================================================================================
+      // this runs on startup or reload
+      //
+      //=================================================================================
+      // Detect whether device supports orientationchange event, otherwise fall back to
+      // the resize event.
+      var supportsOrientationChange = "onorientationchange" in window,
+        orientationEvent = supportsOrientationChange ? "orientationchange" : "resize";
+      window.addEventListener(
+        orientationEvent,
+        function() {
+          if (window.orientation == 0) {
+            document.getElementById("warning").style.display = "none";
+          } else if (window.orientation == 90 || window.orientation == -90) {
+            document.getElementById("warning").style.display = "block";
+          }
+        },
+        false
+      );
+      // prevent default img menu of options
+      //document.addEventListener("contextmenu", (event) => {
+      //    event.preventDefault();
+      //});
+      // declare global variables
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      var data;
+      var getDataRetryCount = 0;
+      //===========================
+      // this code runs at startup
+      //===========================
+      getData();
+      //=============================================================
+      // functions - run when called
+      //=============================================================
+      //=============================================================
+      // async function getData()
+      // - gets results data
+      //=============================================================
+        async function getData() {
+        const url = "https://opensheet.elk.sh/1NJXGls8nRMSZtVL7lalEd2q_E8PTL2c2PE1hV4wMoiY/money";
+        try {
+          const dataStream = await fetch(url, {
+            signal: AbortSignal.timeout(getDataRetryCount * 1000 + 2000)
+          });
+          if (!dataStream.ok) {
+            throw new Error(`Response status: ${dataStream.status}`);
+          } else {
+            data = await dataStream.json();
+            $("#mainpage").fadeIn(500);
+            if (data[0].overall.length > 0) {
+              // don't need blank players
+              data = data.filter(function(el) {
+                return el.overall !== "";
+              });
+              document.getElementById("mainpageleft").innerText = "Prize money for overall points";
+             
+            }
+          }
+        } catch (err) {
+          console.error(err.message);
+          if (err.name === "TimeoutError") {
+            // This exception is from the abort signal
+            console.error("Timeout: server too busy");
+          } else if (err.name === "AbortError") {
+            // This exception is from the fetch itself
+            console.error("Fetch aborted by user action (browser stop button, closing tab, etc.");
+          } else if (err.name === "TypeError") {
+            console.error("AbortSignal.timeout() method is not supported");
+          } else {
+            // A network error, or some other problem.
+            console.error(`Error: type: ${err.name}, message: ${err.message}`);
+          }
+          // retry
+          getDataRetryCount++;
+          if (getDataRetryCount < 5) {
+            document.getElementsByClassName("load-text")[0].innerText =
+              "retrying " + getDataRetryCount + "/5";
+            await sleep(getDataRetryCount * 1000 + 2000);
+            getData();
+          }
+          if (getDataRetryCount == 5) {
+            document.getElementsByClassName("load-text")[0].innerText = "Please try again later.";
+          }
+        }
+        
+        
+        
+        
+      for (j = 0; j < 16; j++) {
+         leaderboard.push({ name: data[j].overall, position: +data[j].postotal })  
+      }
+      
+      
+      
+      //console.log("leaderboard");
+      //console.log(leaderboard);
+       ll = calculatePayouts(leaderboard);
+       console.log("leaderboard================");
+       console.log(leaderboard);
+       console.log("leaderboard================");
+       
+       
+       
+                            //console.log("x = " + leaderboard);
+                            //console.log("y = " + ll);
+       console.log("data================");                     
+       console.log(data);                     
+       console.log("data================");                    
+                            
+                            
+                            useMoney();
+      
+      
+   }         
+            
+            
+ 
+
+            //=============================================================
+            // functions - run when called
+            //=============================================================
+
+            function useMoney() {
+                let container = document.getElementById("createleaderboarditems");
+                // empty container
+                container.innerHTML = "";
+
+                // build screen
+
+                data.forEach((el, i) => {
+                    let box = document.createElement("div");
+                    box.id = "box" + i;
+                    box.className = "team";
+
+                    let pos = document.createElement("span");
+                    pos.id = "pos" + i;
+                    pos.className = "pos";
+
+                    let name = document.createElement("span");
+                    name.id = "namemoney" + i;
+                    name.className = "namemoney";
+                    name.innerHTML = "updating";
+
+                    let money = document.createElement("span");
+                    money.id = "money" + i;
+                    money.className = "money";
+                    
+                    //box.appendChild(eql);
+                    box.appendChild(pos);
+                    box.appendChild(name);
+                    box.appendChild(money);
+
+                    container.appendChild(box);
+                    // fade the initial view
+                    box.style.opacity = 0.3;
+                });
+
+                var k = 0;
+
+                // do proper display
+                ll.forEach((l, i) => {
+                    k++;
+                    setTimeout(function () {
+                        if (l.payout !== "0") {
+                            bodyUpdateMoney(l.name, l.payout, l.position, i);
+                        }
+                    }, k * 100);
+                });
+            }
+
+            function bodyUpdateMoney(nom, money, pos, i) {
+                //document.getElementById("headermainpage").innerText = "Overall Prize money";
+                // find the correct data
+                data.find((team) => team.overall === nom);
+
+                // find the correct place for the data
+                let AllTeams = Array.from(document.querySelectorAll(".team"));
+                let element = AllTeams[i];
+                let elementName = element.querySelector(".namemoney");
+                let elementPos = element.querySelector(".pos");
+                let elementMoney = element.querySelector(".money");
+                elementName.innerHTML = nom;
+
+                //console.log(elementName.innerHTML, nom);
+                if (elementName.innerHTML == nom) {
+                    //console.log("yes " + elementName.innerHTML, nom);
+                    elementName.innerHTML = nom;
+                    elementMoney.innerHTML = "£" + money;
+                    elementPos.innerHTML = pos;
+
+                    element.style.opacity = 1;
+                }
+
+                // fade in results
+                elementName.style.opacity = 0;
+                elementMoney.style.opacity = 0;
+                elementPos.style.opacity = 0;
+       
+                elementName.style.transition = "opacity 3s";
+                elementMoney.style.transition = "opacity 3s";
+                elementPos.style.transition = "opacity 3s";
+        
+                elementName.style.opacity = 1;
+                elementMoney.style.opacity = 1;
+                elementPos.style.opacity = 1;
+      
+                element.style.opacity = 1;
+      
+                element.classList.add("animate");
+                
+                
+             if (i > 14){
+                colorBorders();
+             }   
+                
+                
+
+            }
+
+function formatOrdinal(n) {
+    const s = ["th", "st", "nd", "rd"];
+    const v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+}
+
+function calculatePayouts(players) {
+    // 1. Define prize pool amounts by finishing position (1-indexed)
+    const prizePool = { 1: 30, 2: 25, 3: 20, 4: 15, 5: 10, 6: 10, 7: 10, 8: 10, 9: 5, 10: 5, 11: 5, 12: 5, 13: 1, 14: 1, 15: 1, 16: 1 };
+
+    // 2. Group players by their finishing position
+    const positionGroups = {};
+    players.forEach((player) => {
+        if (!positionGroups[player.position]) {
+            positionGroups[player.position] = [];
+        }
+        positionGroups[player.position].push(player);
+    });
+
+    // 3. Track how many prize slots have been consumed globally
+    let currentPrizeRank = 1;
+
+    // Sort positions ascending (1st, 2nd, 3rd...) to process them in order
+    const sortedPositions = Object.keys(positionGroups)
+        .map(Number)
+        .sort((a, b) => a - b);
+    const payoutMap = new Map();
+
+    sortedPositions.forEach((pos) => {
+        const tiedPlayers = positionGroups[pos];
+        const count = tiedPlayers.length;
+
+        // If players are tied, they consume 'count' number of consecutive prize slots
+        let combinedPrizeSum = 0;
+        for (let i = 0; i < count; i++) {
+            const slot = currentPrizeRank + i;
+            combinedPrizeSum += prizePool[slot] || 0;
+        }
+
+        // Split the total prize money evenly among the tied players
+        const share = count > 0 ? combinedPrizeSum / count : 0;
+        payoutMap.set(pos, share.toFixed(2));
+
+        // Advance the global prize slot tracker by the number of players processed
+        currentPrizeRank += count;
+    });
+
+    // 4. Map the original player list to include their calculated payouts
+    return players.map((player) => {
+        const isTied = positionGroups[player.position].length > 1;
+        const formattedPos = formatOrdinal(player.position);
+
+        return {
+            name: player.name,
+            position: isTied ? `= ${formattedPos}` : formattedPos, // e.g., "T2nd" or "1st"
+            payout: payoutMap.get(player.position) || "0.00"
+        };
+    });
+}
+
+
+
+function colorBorders() {
+var arrColors = ["dodgerBlue", "magenta", "lime", "cyan", "yellow","dodgerBlue", "magenta", "lime", "cyan", "yellow","dodgerBlue", "magenta", "lime", "cyan", "yellow","dodgerBlue", "magenta", "lime", "cyan", "yellow","dodgerBlue", "magenta", "lime", "cyan", "yellow", "dodgerBlue"]
+ var txt = 0;
+ var oldtxt= 99;
+ var firstrun = true;
+ 
+   for (i=0; i<16;i++){
+      if (document.getElementById("pos" + i).innerText.includes("=")) {
+         console.log(i);
+         txt = document.getElementById("pos" + i).innerText
+         txt = txt.replace("= ","")
+         txt = txt.replace("st","")
+         txt = txt.replace("nd","")
+         txt = txt.replace("rd","")
+         txt = txt.replace("th",""); 
+         console.log("txt = " + txt)
+         // sort out start
+         if (firstrun) {
+            oldtxt = txt;
+            firstrun = false;
+         }
+         
+         if (txt == oldtxt) {
+            document.getElementById("pos" + i).parentNode.style.borderColor = arrColors[txt];  
+            //oldtxt = txt;
+         } else {
+            document.getElementById("pos" + i).parentNode.style.borderColor = arrColors[txt];
+            firstrun = true;
+            oldtxt = txt;
+         }
+         
+      }
+  }
+}
+
+
+
+
+        </script>
+    </body>
+</html>
