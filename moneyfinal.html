@@ -575,11 +575,11 @@ function colorBorders() {
  var yellow1 = 'rgba(255, 255, 0, 0)';
  var yellow2 = 'rgba(255, 255, 0, 1)';
 
- var color1 = [magenta1, lime1, cyan1, yellow1, magenta1, lime1, cyan1, yellow1, magenta1, lime1, cyan1, yellow1, magenta1, lime1, cyan1, yellow1, magenta1, lime1, cyan1, yellow1];
- var color2 = [magenta2, lime2, cyan2, yellow2, magenta2, lime2, cyan2, yellow2, magenta2, lime2, cyan2, yellow2, magenta2, lime2, cyan2, yellow2, magenta2, lime2, cyan2, yellow2];
+ var color1 = [magenta1, lime1, cyan1, yellow1, magenta1, lime1, cyan1, yellow1, magenta1, lime1, cyan1, yellow1, magenta1, lime1, cyan1];
+ var color2 = [magenta2, lime2, cyan2, yellow2, magenta2, lime2, cyan2, yellow2, magenta2, lime2, cyan2, yellow2, magenta2, lime2, cyan2];
  
  
- 
+ var txtcolor = 0;
  
    for (i=0; i<16;i++){
       if (document.getElementById("pos" + i).innerText.includes("=")) {
@@ -589,7 +589,8 @@ function colorBorders() {
          txt = txt.replace("st","")
          txt = txt.replace("nd","")
          txt = txt.replace("rd","")
-         txt = txt.replace("th",""); 
+         txt = txt.replace("th","");
+         
          console.log("txt = " + txt)
          // sort out start
          if (firstrun) {
@@ -598,6 +599,7 @@ function colorBorders() {
          }
 
          if (txt == oldtxt) {
+            
             const box = document.getElementById("box" + i);
             // Ensure a border width and style exist first
             box.style.borderWidth = '3px';
@@ -606,8 +608,8 @@ function colorBorders() {
             // Animate from transparent to solid
             box.animate(
             [
-             { borderColor: color1[txt] },
-             { borderColor: color2[txt] }
+             { borderColor: color1[txtcolor] },
+             { borderColor: color2[txtcolor] }
             ],
             {
               duration: 1000,
@@ -619,7 +621,7 @@ function colorBorders() {
            // document.getElementById("box" + i).style.borderColor = arrColors[txt];
            // document.getElementById("box" + i).style.borderWidth = "3px"; 
          } else {
-
+txtcolor++;
           const box = document.getElementById("box" + i);
             // Ensure a border width and style exist first
             box.style.borderWidth = '3px';
@@ -628,8 +630,8 @@ function colorBorders() {
             // Animate from transparent to solid
             box.animate(
             [
-             { borderColor: color1[txt] },
-             { borderColor: color2[txt] }
+             { borderColor: color1[txtcolor] },
+             { borderColor: color2[txtcolor] }
             ],
             {
               duration: 1000,
