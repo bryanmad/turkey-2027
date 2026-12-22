@@ -85,17 +85,24 @@
         border: 2px solid rgba(255, 255, 255, 0.3);
         margin-left: 100%;
         box-shadow: inset 6px 6px 10px 0 rgba(0, 0, 0, 0.2), inset -6px -6px 10px 0 rgba(255, 255, 255, 0.2);
+
       }
+
+.team:fadeborder {
+    /* Start with a transparent border of the same width */
+    border: 3px solid transparent; 
+    transition: border-color 0.6s ease-in-out;
+}
+
+
+
+
 
       /* how fast it slides in */
       .animate {
         transform: translate3d(-105%, 0, 0);
         -webkit-transition: transform 0.5s ease;
       }
-
-     
-
-     
 
       .namemoney {
         width: 50%;
@@ -420,6 +427,10 @@
                         }
                     }, k * 100);
                 });
+                
+                
+                
+                
             }
 
             function bodyUpdateMoney(nom, money, pos, i) {
@@ -442,6 +453,22 @@
                     elementMoney.innerHTML = "£" + money;
                     elementPos.innerHTML = pos;
 
+
+
+
+
+
+                if (i > 14){
+                   colorBorders();
+                }
+                
+
+
+
+
+
+
+
                     element.style.opacity = 1;
                 }
 
@@ -449,7 +476,7 @@
                 elementName.style.opacity = 0;
                 elementMoney.style.opacity = 0;
                 elementPos.style.opacity = 0;
-       
+                
                 elementName.style.transition = "opacity 3s";
                 elementMoney.style.transition = "opacity 3s";
                 elementPos.style.transition = "opacity 3s";
@@ -464,6 +491,7 @@
                 
                 
              if (i > 14){
+             
                 colorBorders();
              }   
                 
@@ -534,7 +562,7 @@ function calculatePayouts(players) {
 
 
 function colorBorders() {
-var arrColors = ["dodgerBlue", "magenta", "lime", "cyan", "yellow","dodgerBlue", "magenta", "lime", "cyan", "yellow","dodgerBlue", "magenta", "lime", "cyan", "yellow","dodgerBlue", "magenta", "lime", "cyan", "yellow","dodgerBlue", "magenta", "lime", "cyan", "yellow", "dodgerBlue"]
+var arrColors = ["dodgerBlue", "magenta", "lime", "cyan", "yellow","dodgerBlue", "magenta", "lime", "cyan", "yellow","dodgerBlue", "magenta", "lime", "cyan", "yellow","dodgerBlue"]
  var txt = 0;
  var oldtxt= 99;
  var firstrun = true;
@@ -554,16 +582,122 @@ var arrColors = ["dodgerBlue", "magenta", "lime", "cyan", "yellow","dodgerBlue",
             oldtxt = txt;
             firstrun = false;
          }
-         
+
          if (txt == oldtxt) {
-            document.getElementById("pos" + i).parentNode.style.borderColor = arrColors[txt];  
-            //oldtxt = txt;
+            const box = document.getElementById("box" + i);
+            // Ensure a border width and style exist first
+            box.style.borderWidth = '3px';
+            box.style.borderStyle = 'solid';
+
+            var blue1 = 'rgba(59, 130, 246, 0)';
+            var blue2 = 'rgba(59, 130, 246, 1)';
+            var lime1 = 'rgba(0, 255, 0, 0)';
+            var lime2 = 'rgba(0, 255, 0, 1)';
+            var cyan1 = 'rgba(0, 255, 255, 0)';
+            var cyan2 = 'rgba(0, 255, 255, 1)';
+            var yellow1 = 'rgba(255, 255, 0, 0)';
+            var yellow2 = 'rgba(255, 255, 0, 1)';
+
+            var color1 = [lime1, cyan1, yellow1, lime1, cyan1, yellow1, lime1, cyan1, yellow1, lime1, cyan1, yellow1, lime1, cyan1, yellow1];
+            var color2 = [lime2, cyan2, yellow2, lime2, cyan2, yellow2, lime2, cyan2, yellow2, lime2, cyan2, yellow2, lime2, cyan2, yellow2];
+            // Animate from transparent to solid
+            box.animate(
+            [
+             { borderColor: color1[txt] },
+             { borderColor: color2[txt] }
+            ],
+            {
+              duration: 1000,
+              easing: 'ease-in-out',
+              fill: 'forwards' // Keeps the final border color after animation ends
+           }
+           );
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+           // document.getElementById("box" + i).style.borderColor = arrColors[txt];
+           // document.getElementById("box" + i).style.borderWidth = "3px"; 
          } else {
-            document.getElementById("pos" + i).parentNode.style.borderColor = arrColors[txt];
+         
+         
+         
+         
+          const box = document.getElementById("box" + i);
+            // Ensure a border width and style exist first
+            box.style.borderWidth = '3px';
+            box.style.borderStyle = 'solid';
+
+            var blue1 = 'rgba(59, 130, 246, 0)';
+            var blue2 = 'rgba(59, 130, 246, 1)';
+            var lime1 = 'rgba(0, 255, 0, 0)';
+            var lime2 = 'rgba(0, 255, 0, 1)';
+            var cyan1 = 'rgba(0, 255, 255, 0)';
+            var cyan2 = 'rgba(0, 255, 255, 1)';
+            var yellow1 = 'rgba(255, 255, 0, 0)';
+            var yellow2 = 'rgba(255, 255, 0, 1)';
+
+            var color1 = [lime1, cyan1, yellow1, lime1, cyan1, yellow1, lime1, cyan1, yellow1, lime1, cyan1, yellow1, lime1, cyan1, yellow1];
+            var color2 = [lime2, cyan2, yellow2, lime2, cyan2, yellow2, lime2, cyan2, yellow2, lime2, cyan2, yellow2, lime2, cyan2, yellow2];
+
+            // Animate from transparent to solid
+            box.animate(
+            [
+             { borderColor: color1[txt] },
+             { borderColor: color2[txt] }
+            ],
+            {
+              duration: 1000,
+              easing: 'ease-in-out',
+              fill: 'forwards' // Keeps the final border color after animation ends
+           }
+           );
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+            //document.getElementById("box" + i).style.borderColor = arrColors[txt];
+            //document.getElementById("box" + i).style.borderWidth = "3px"; 
             firstrun = true;
             oldtxt = txt;
          }
-         
+ 
       }
   }
 }
