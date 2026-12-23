@@ -17,7 +17,7 @@
     }
     #item {
       --scale-value: 1;
-
+      margin: 10vw;
       width: 100px;
       height: 100px;
       background-color: #FFF;
@@ -30,20 +30,37 @@
       -webkit-user-select: none;
       -webkit-touch-callout: none;
     }
+    
+    #itemunits {
+      --scale-value-units: 1;
+      margin: 10vw;
+      width: 100px;
+      height: 100px;
+      background-color: #FFF;
+      border: 10px solid #0066CC;
+      border-radius: 50%;
+      transform: scale3d(var(--scale-value-units), var(--scale-value-units), 1);
+      transition: transform cubic-bezier(0.175, 0.885, 0.32, 1.275) .2s;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    
 
-    #item:active {
+    #item:active, #itemunits:active {
       border-color: #003A75;
       background-color: #F2F5EA;
     }
-    #item.done {
+    #item.done, #itemunits:done {
       border-color: #1E2933;
       background-color: #FFE561;
     }
-    #item:hover {
+    #item:hover, #itemunits:hover {
       cursor: pointer;
     }
     @media (prefers-reduced-motion: reduce) {
-      #item {
+      #item, #itemunits {
         transition-duration: 0s;
       }
     }
@@ -54,19 +71,24 @@
 
   <div id="container">
     <button id="item" type="button" aria-label="Press and hold"></button>
+    <button id="itemunits" type="button" aria-label="Press and hold"></button>
   </div>
   <div id="score">0</div>
 
   <script>
     // The item (or items) to press and hold on
     let item = document.querySelector("#item");
-
+    let itemunits = document.querySelector("#itemunits");
     let timerID;
+    let timerIDUnits;
     let startTime;
+    let startTimeUnits;
     let pressing = false;
+    let pressingUnits = false;
     let i = 0;
     let j = 0;
-    let single = false;
+    let k = 0;
+
     let pressHoldEvent = new CustomEvent("pressHold");
 
     // Increase or decrease this value (in milliseconds) to adjust
@@ -91,6 +113,30 @@
     // Listening for our custom pressHold event
     item.addEventListener("pressHold", doSomething);
 
+// itemunits
+// Pointer events cover the mouse, touch, and pens
+    itemunits.addEventListener("pointerdown", pressingDownUnits);
+    itemunits.addEventListener("pointerup", notPressingDownUnits);
+    itemunits.addEventListener("pointerleave", notPressingDownUnits);
+    itemunits.addEventListener("pointercancel", notPressingDownUnits);
+
+    // The keyboard can press and hold, too
+    itemunits.addEventListener("keydown", keyPressingDownUnits);
+    itemunits.addEventListener("keyup", keyNotPressingDownUnits);
+    itemunits.addEventListener("blur", notPressingDownUnits);
+
+    // Keep the long-press menu from popping up
+    itemunits.addEventListener("contextmenu", preventMenu);
+
+    // Listening for our custom pressHold event
+    itemunits.addEventListener("pressHold", doSomethingUnits);
+
+//=====================================
+
+
+
+
+//===============================================================
     function pressingDown(e) {
       // Ignore right clicks and presses that are already going
       if (e.button > 0 || pressing) return;
@@ -102,9 +148,25 @@
       timerID = requestAnimationFrame(timer);
 
       console.log("Pressing!");
-      single = false;
+
     }
 
+    function pressingDownUnits(e) {
+      // Ignore right clicks and presses that are already going
+      if (e.button > 0 || pressingUnits) return;
+
+      pressingUnits = true;
+      startTimeUnits = performance.now();
+
+      // Start the timer
+      timerIDUnits = requestAnimationFrame(timerUnits);
+
+      console.log("Pressing units!");
+  
+    }
+//===============================================================
+
+//===============================================================
     function notPressingDown(e) {
       if (!pressing) return;
 
@@ -116,12 +178,31 @@
       item.classList.remove("done");
 
       console.log("Not pressing!");
-      single = true;
-      j++;
-      document.getElementById("score").innerText = j;
+      temp = parseInt(document.getElementById("score").innerText);
+      document.getElementById("score").innerText = 10 + temp;
 
     }
 
+    function notPressingDownUnits(e) {
+      if (!pressingUnits) return;
+
+      // Stop the timer
+      pressingUnits = false;
+      cancelAnimationFrame(timerIDUnits);
+
+      itemunits.style.setProperty("--scale-value-units", 1);
+      itemunits.classList.remove("done");
+
+      console.log("Not pressing units!");
+      temp = parseInt(document.getElementById("score").innerText);
+      console.log("1 ========" + temp)
+      document.getElementById("score").innerText = (temp + 1);
+    }
+//===============================================================
+
+
+
+//===============================================================
     function keyPressingDown(e) {
       if ((e.key === " " || e.key === "Enter") && !e.repeat) {
         e.preventDefault();
@@ -129,29 +210,45 @@
       }
     }
 
+    function keyPressingDownUnits(e) {
+      if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+        e.preventDefault();
+        pressingDownUnits(e);
+      }
+    }
+//===============================================================
+
+//===============================================================    
     function keyNotPressingDown(e) {
       if (e.key === " " || e.key === "Enter") {
         notPressingDown(e);
       }
     }
 
+function keyNotPressingDownUnits(e) {
+      if (e.key === " " || e.key === "Enter") {
+        notPressingDownUnits(e);
+      }
+    }
+//===============================================================
+
+//===============================================================    
     function preventMenu(e) {
       e.preventDefault();
     }
 
+    function preventMenuUnits(e) {
+      e.preventDefault();
+    }
+//===============================================================
+
+
+//===============================================================
     //
     // Runs once per frame while you are pressing down
     //
     function timer() {
       console.log("Timer tick! " + i);
-      //========================
-      i++;
-      //if (i%8 == 1){
-      //   i--;
-      //   document.getElementById("score").innerText = j;
-      //   j++;
-      //}
-      //=========================
       let elapsed = performance.now() - startTime;
       let progress = Math.min(elapsed / pressHoldDuration, 1);
 
@@ -161,19 +258,40 @@
         timerID = requestAnimationFrame(timer);
       } else {
         console.log("Press threshold reached!");
-        //====================
-        // "not pressing" adds 1 so 29 becomes 30
-        j=29;
-        document.getElementById("score").innerText = j;
-        //====================
         item.dispatchEvent(pressHoldEvent);
       }
     }
 
+ //
+    // Runs once per frame while you are pressing down
+    //
+    function timerUnits() {
+      console.log("Timer units tick! " + i);
+      let elapsed = performance.now() - startTimeUnits;
+      let progress = Math.min(elapsed / pressHoldDuration, 1);
+
+      itemunits.style.setProperty("--scale-value-units", 1 + progress);
+
+      if (elapsed < pressHoldDuration) {
+        timerIDUnits = requestAnimationFrame(timerUnits);
+      } else {
+        console.log("Units Press threshold reached!");
+        itemunits.dispatchEvent(pressHoldEvent);
+      }
+    }
+//===============================================================
+
+//===============================================================
     function doSomething(e) {
       item.classList.add("done");
       console.log("pressHold event fired!");
     }
+    
+    function doSomethingUnits(e) {
+      itemunits.classList.add("done");
+      console.log("pressHold event fired!");
+    }
+ //===============================================================   
   </script>
 </body>
 
