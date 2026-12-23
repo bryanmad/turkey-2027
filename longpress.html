@@ -107,7 +107,7 @@
       }
 
       td {
-        width: calc(100vw/6);
+        width: 50vw;
         height: 7vh;
       }
 
@@ -119,20 +119,7 @@
       #hole2,
       #hole3,
       #hole4,
-      #hole5,
-      #hole6,
-      #hole7,
-      #hole8,
-      #hole9,
-      #hole10,
-      #hole11,
-      #hole12,
-      #hole13,
-      #hole14,
-      #hole15,
-      #hole16,
-      #hole17,
-      #hole18 {
+      #hole5 {
         color: cyan;
       }
 
@@ -145,52 +132,13 @@
       #score2,
       #score3,
       #score4,
-      #score5,
-      #score6,
-      #score7,
-      #score8,
-      #score9 {
-        //margin: 3vh;
-        width: calc(100vw / 3);
+      #score5 {
+        //width: 50vw;
         color: lime;
         border-radius: 10px;
         border: 5px solid gray;
         height: 12vh;
         font-size: 10vw;
-      }
-
-      #acceptpanel,
-      #statspanel {
-        display: none;
-        position: fixed;
-        //top: 20vh;
-        bottom: 5vh;
-        //left: 2vw;
-        //right: 20vw;
-        border: 1px silver solid;
-        background: black;
-        color: white;
-        font-size: 4vw;
-        padding: 5vw;
-        border-radius: 5px;
-        text-align: center;
-        margin-left: 14vw;
-        //margin-right: 5vw;
-        //margin: auto;
-        //width: 80vw;
-        //height: 40vh;
-        //opacity: 1;
-      }
-
-      .button1 {
-        width: 25vw;
-        height: 10vh;
-        text-align: center;
-        //padding: 2vw;
-        font-size: 4vw;
-        border-radius: 5px;
-        //margin: 5vw;
-        background: silver;
       }
 
       #strokes1,
@@ -211,60 +159,6 @@
         color: white;
       }
 
-      /* for each day */
-      #createplayerlist {
-        text-align: center;
-        color: white;
-        font-size: 4vh;
-        height: auto;
-        display: block;
-      }
-
-      .team {
-        //position: absolute;
-        width: 90%;
-        height: 5vh;
-        margin-left: 5%;
-        margin-top: 2%;
-        margin-bottom: 2%;
-        background: rgba(105, 105, 105, 0.8);
-        box-shadow: 0 3px 5px black;
-        display: flex;
-        align-items: center;
-        transition-property: top;
-        transition-duration: 1500ms;
-        border-radius: 10px;
-        transition-timing-function: cubic-bezier(0.68,
-            -0.55,
-            0.265,
-            1.55);
-        border: 4px solid rgba(255, 255, 255, 0.3);
-        background-clip: padding-box;
-      }
-
-      .name {
-        //height: 50%;
-        width: 30%;
-        display: flex;
-        align-items: center;
-        justify-content: left;
-        font-size: 1.3rem;
-        color: white;
-        font-weight: 400;
-        text-transform: capitalize;
-      }
-
-      .scores {
-        //height: 50%;
-        width: 12%;
-        font-size: 1.3rem;
-        color: white;
-        font-weight: 400;
-        display: flex;
-        text-align: center;
-        justify-content: center;
-      }
-
       * {
         font-family: Arial, Helvetica, sans-serif;
       }
@@ -272,7 +166,6 @@
       #container {
         width: 100%;
         height: 50vh;
-        //background-color: dodgerBlue;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -761,47 +654,7 @@
       // end of dropdown code
       // 
       //=============================================================
-      //=================================================================================
-      // function numberScore(id)
-      // - enter player score and move on
-      //
-      // score
-      // cb9
-      // cb6
-      // cb3
-      // cb1
-      //
-      //=================================================================================
-      function numberScore(id) {
-        // id is number button pressed eg. score5
-        // move onto first hole
-        currententry++;
-        // set nextentry for highlight
-        nextentry = currententry;
-        nextentry++;
-        if (nextentry >= 5) {
-          nextentry = 5;
-        }
-        // color the hole
-        for (var i = 1; i <= 5; i++) {
-          document.getElementById("hole" + i).style.color = "cyan";
-          document.getElementById("hole" + i).style.background = "black";
-        }
-        document.getElementById("hole" + nextentry).style.color = "black";
-        document.getElementById("hole" + nextentry).style.background = "lime";
-        // put scores and points in current hole
-        console.log("currententry = " + currententry)
-        document.getElementById("strokes" + currententry).innerText = document.getElementById("score").innerText;
-        // update totals and show accept panel
-        if (currententry >= 5) {
-          currententry = 5;
-          var total18points =
-            parseInt(document.getElementById("mainscreenpoints").innerText) +
-            parseInt(document.getElementById("back9points").innerText);
-          document.getElementById("playerx").innerHTML = player1name + " " + total18points + " points";
-          document.getElementById("acceptpanel").style.display = "block";
-        }
-      }
+     
       //=============================================================
       // function resethole(id)
       // - allow restart of score entry from a point
@@ -848,6 +701,7 @@
         if (canVibrate) {
           window.navigator.vibrate(50);
         }
+        document.getElementById("submit").style.background = "silver";
         setTimeout(function() {
           location.reload();
         }, 500);
