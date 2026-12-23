@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Press and Hold</title>
+  <style>
+    #container {
+      width: 100%;
+      height: 350px;
+      background-color: #0099FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 7px;
+    }
+    #item {
+      --scale-value: 1;
+
+      width: 100px;
+      height: 100px;
+      background-color: #FFF;
+      border: 10px solid #0066CC;
+      border-radius: 50%;
+      transform: scale3d(var(--scale-value), var(--scale-value), 1);
+      transition: transform cubic-bezier(0.175, 0.885, 0.32, 1.275) .2s;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    #item:active {
+      border-color: #003A75;
+      background-color: #F2F5EA;
+    }
+    #item.done {
+      border-color: #1E2933;
+      background-color: #FFE561;
+    }
+    #item:hover {
+      cursor: pointer;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #item {
+        transition-duration: 0s;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="container">
+    <button id="item" type="button" aria-label="Press and hold"></button>
+  </div>
+  <div id="score">0</div>
+
+  <script>
+    // The item (or items) to press and hold on
+    let item = document.querySelector("#item");
+
+    let timerID;
+    let startTime;
+    let pressing = false;
+    let i = 0;
+    let j = 0;
+    let single = false;
+    let pressHoldEvent = new CustomEvent("pressHold");
+
+    // Increase or decrease this value (in milliseconds) to adjust
+    // how long one should keep pressing down before the
+    // pressHold event fires
+    let pressHoldDuration = 500;
+
+    // Pointer events cover the mouse, touch, and pens
+    item.addEventListener("pointerdown", pressingDown);
+    item.addEventListener("pointerup", notPressingDown);
+    item.addEventListener("pointerleave", notPressingDown);
+    item.addEventListener("pointercancel", notPressingDown);
+
+    // The keyboard can press and hold, too
+    item.addEventListener("keydown", keyPressingDown);
+    item.addEventListener("keyup", keyNotPressingDown);
+    item.addEventListener("blur", notPressingDown);
+
+    // Keep the long-press menu from popping up
+    item.addEventListener("contextmenu", preventMenu);
+
+    // Listening for our custom pressHold event
+    item.addEventListener("pressHold", doSomething);
+
+    function pressingDown(e) {
+      // Ignore right clicks and presses that are already going
+      if (e.button > 0 || pressing) return;
+
+      pressing = true;
+      startTime = performance.now();
+
+      // Start the timer
+      timerID = requestAnimationFrame(timer);
+
+      console.log("Pressing!");
+      single = false;
+    }
+
+    function notPressingDown(e) {
+      if (!pressing) return;
+
+      // Stop the timer
+      pressing = false;
+      cancelAnimationFrame(timerID);
+
+      item.style.setProperty("--scale-value", 1);
+      item.classList.remove("done");
+
+      console.log("Not pressing!");
+      single = true;
+      j++;
+      document.getElementById("score").innerText = j;
+
+    }
+
+    function keyPressingDown(e) {
+      if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+        e.preventDefault();
+        pressingDown(e);
+      }
+    }
+
+    function keyNotPressingDown(e) {
+      if (e.key === " " || e.key === "Enter") {
+        notPressingDown(e);
+      }
+    }
+
+    function preventMenu(e) {
+      e.preventDefault();
+    }
+
+    //
+    // Runs once per frame while you are pressing down
+    //
+    function timer() {
+      console.log("Timer tick! " + i);
+      //========================
+      i++;
+      //if (i%8 == 1){
+      //   i--;
+      //   document.getElementById("score").innerText = j;
+      //   j++;
+      //}
+      //=========================
+      let elapsed = performance.now() - startTime;
+      let progress = Math.min(elapsed / pressHoldDuration, 1);
+
+      item.style.setProperty("--scale-value", 1 + progress);
+
+      if (elapsed < pressHoldDuration) {
+        timerID = requestAnimationFrame(timer);
+      } else {
+        console.log("Press threshold reached!");
+        //====================
+        // "not pressing" adds 1 so 29 becomes 30
+        j=29;
+        document.getElementById("score").innerText = j;
+        //====================
+        item.dispatchEvent(pressHoldEvent);
+      }
+    }
+
+    function doSomething(e) {
+      item.classList.add("done");
+      console.log("pressHold event fired!");
+    }
+  </script>
+</body>
+
+</html>
