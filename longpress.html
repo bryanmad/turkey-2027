@@ -185,6 +185,8 @@
         background-color: blue;
         border: 10px solid cyan;
         border-radius: 50%;
+        -webkit-tap-highlight-color: transparent; /* Removes the square tap flash */
+        outline: none; /* Removes default focus outline if needed */
         transform: scale3d(var(--scale-value), var(--scale-value), 1);
         transition: transform cubic-bezier(0.175, 0.885, 0.32, 1.275) .2s;
         touch-action: none;
@@ -206,6 +208,8 @@
         background-color: blue;
         border: 10px solid cyan;
         border-radius: 50%;
+        -webkit-tap-highlight-color: transparent; /* Removes the square tap flash */
+        outline: none; /* Removes default focus outline if needed */
         transform: scale3d(var(--scale-value-units), var(--scale-value-units), 1);
         transition: transform cubic-bezier(0.175, 0.885, 0.32, 1.275) .2s;
         touch-action: none;
