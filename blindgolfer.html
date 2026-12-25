@@ -397,7 +397,23 @@
       //===========================
       // this code runs at startup
       //===========================
+      
+      // only do it for competition days
+      dd = new Date();
+      day = dd.getDay();
+      days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      if (days[day] == "Saturday" ||
+          days[day] == "Sunday" ||
+          days[day] == "Monday" ||
+          days[day] == "Tuesday" ){
       getData();
+      } else {
+      //document.getElementById("mainpageleft").innerText = "No Blindgolfer for " + days[day];
+      document.getElementsByClassName("load-text")[0].innerText = "Not a competition day.";
+      document.querySelector(".flex").style.visibility = "hidden";
+      }
+      
+      
       //=============================================================
       // functions - run when called
       //=============================================================
