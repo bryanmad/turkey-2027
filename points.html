@@ -273,6 +273,27 @@
         },
         false
       );
+        
+        
+        //listen for letter M pressed and show other screen
+        document.body.addEventListener("beforeinput", (e) => {
+        if (e.inputType === "insertText" && e.data) {
+           const lastChar = e.data.slice(-1);
+           if (/[a-z]/i.test(lastChar)) {
+              console.log("Letter pressed:", lastChar);
+              if (lastChar == "M" || lastChar == "m"){
+                 location.href = "moneyfinal.html"
+              }
+           }
+       }
+       });
+        
+        
+        
+        
+        
+        
+        
             // prevent default img menu of options
             //document.addEventListener("contextmenu", (event) => {
             //    event.preventDefault();
