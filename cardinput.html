@@ -1,0 +1,1823 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+        <title>turkey2027</title>
+        <meta content="Bryan M" name="author" />
+        <meta name="theme-color" content="indigo" />
+        <meta name="robots" content="noindex" />
+        <link href="originalgolf.svg" rel="icon" type="image/x-icon" />
+        <link rel="apple-touch-icon" sizes="180x180" href="originalgolf.svg" />
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+        <link href="https://fonts.googleapis.com/css?family=Kalam" rel="stylesheet" />
+        <style>
+
+                   	/* icon color #bef081 */
+
+                   	* {
+                   		margin: 0;
+                   		padding: 0;
+                   		box-sizing: border-box;
+                   	}
+
+                   	html {
+                   		//height: 100vh;
+                   		width: 100vw;
+                   	}
+
+                   	body {
+                        overflow: hidden;
+                   		font-family: Arial, Helvetica, sans-serif;
+                   		font-size: 3vh;
+                   		background: black;
+                   		height: 100%;
+                   		width: 100%;
+                   	}
+                   	/* dropdown */
+
+                   	#dropbtn {
+                   		color: white;
+                   		background: black;
+                   		height: 100%;
+                     width:100%;
+                   		display: flex;
+                   		justify-content: center;
+                   		align-items: center;
+                   		border-radius: 10px;
+                     border: 5px solid gray;
+                   	}
+
+                    #iconpageone, #iconpagetwo, #iconpagethree {
+                   		color: white;
+                   		background: dodgerBlue;
+                   		height: 100%;
+                   		display: flex;
+                   		justify-content: center;
+                   		align-items: center;
+                   		//border: 1px solid Gray;
+                     //border-radius: 10px;
+                     width:20%;
+                     margin-left: 0.5%;
+                     //margin-top:1%;
+                   	}
+
+
+
+                    #headerpageone, #headerpagetwo, #headerpagethree {
+                   	color: white;
+                  		background: black;
+                  		height: 100%;
+                    width:80%;
+                  		display: flex;
+                  		justify-content: center;
+                  		align-items: center;
+                  		//border-radius: 10px;
+                    //border: 5px solid gray;
+                    }
+
+
+                    #xpageone {
+                        position: fixed;
+                        top: 0;
+                        left:0;
+                        height: 100vh;
+                        width: 100vw;
+                        background: dodgerBlue;
+                        display:none;
+                    }
+
+                    #pagetwo {
+                        position: fixed;
+                        top: 0;
+                        left:0;
+                        height: 100vh;
+                        width: 100vw;
+                        background: dodgerBlue;
+                        display:none;
+                    }
+
+                    #pagethree {
+                        position: fixed;
+                        top: 0;
+                        left:0;
+                        height: 100vh;
+                        width: 100vw;
+                        background: dodgerBlue;
+                        color: white;
+                        display:none;
+                    }
+
+                   	.dropdown, .statsdropdown {
+                   		position: relative;
+                   		display: inline-block;
+                   	}
+
+                   	.dropdown-content, .statsdropdown-content {
+                      		display: none;
+                   		position: absolute;
+                   		background-color: black;
+                   		min-width: 160px;
+                   		overflow: auto;
+                   		z-index: 1;
+                   		border-radius: 5px;
+                   		box-shadow: 10px 10px 25px black;
+                   		max-height: 85vh;
+                   	}
+
+                   	.dropdown-content a, .statsdropdown-content a {
+                   		color: black;
+                   		font-size: 4vh;
+                   		background: whiteSmoke;
+                   		padding: 9px 16px;
+                   		text-decoration: none;
+                   		display: block;
+                   		border: 1px solid gray;
+                   		border-radius: 5px;
+                   	}
+
+                   	.show {
+                   		display: block;
+                   	}
+                   	/* end of dropdown */
+
+
+                   	/* highlights selected player */
+
+                   	.highlight {
+                   		color: white;
+                   		background: dodgerBlue;
+                   	}
+
+                   	.scorelow {
+                   		font-size: 4vh;
+                   		color: lime;
+                   		display: inline-block;
+                   		border: 1px solid Gray;
+                   		text-align: center;
+                   		font-family: Arial, Helvetica, sans-serif;
+                   		border-radius: 5px;
+                   	}
+                   	/* highlights keyboard score pressed */
+
+                   	.scorehigh {
+                   		font-size: 4vh;
+                   		color: white;
+                   		display: inline-block;
+                   		border: 5px solid Gray;
+                   		text-align: center;
+                   		font-family: Arial, Helvetica, sans-serif;
+                   		border-radius: 5px;
+                   		background: dodgerBlue;
+                   	}
+
+                      	#info {
+                   		display: none;
+                   		overflow: auto;
+                   		position: absolute;
+                   		top: 0;
+                   		left: 0;
+                   		height: 100%;
+                   		width: 100%;
+                   		color: white;
+                   		background-color: black;
+                   		padding-left: 1px;
+                   		padding-right: 1px;
+                   		padding-bottom: 1px;
+
+                   	}
+
+                   	#popuppanel {
+                   		background-color: #ddd;
+                   		font-size: 3vh;
+                   		display: inline-block;
+                   		border-radius: 3px;
+                   		border: 1px solid #aaa;
+                   		padding: 10px;
+                   		margin: 5vw;
+                   		text-align: center;
+                   		width: 80vw;
+
+                   		cursor: pointer;
+                   	}
+                   	/* hide forms */
+
+                   	#my-response-iframe,
+                   	#my-form {
+                   		display: none;
+                   	}
+                   	/* */
+
+                   	.child-one {
+                   		height: 7vh;
+                   		font-size: 3vh;
+
+                     display: flex;
+                   	}
+
+                    .child-two {
+                   		height: 7vh;
+                   		font-size: 3vh;
+            flex-direction: row;
+                     display: flex;
+                     //flex-wrap: wrap;
+                   	}
+
+                    .child-three {
+                   		height: 7vh;
+                   		font-size: 2.5vh;
+
+                     display: flex;
+                     //flex-wrap: wrap;
+                   	}
+
+
+                   	/* player names */
+
+                   	#p1name {
+                   		font-size: 3vh;
+                   		display: inline-block;
+                   		width: calc(100% / 3 * 2);
+                   		height: 8vh;
+                   		line-height: 8vh;
+                   		border: 1px solid Gray;
+                   		text-align: center;
+                   		font-family: Arial, Helvetica, sans-serif;
+                   		border-radius: 5px;
+                   	}
+                   	/* player scores */
+
+                   	#p1score {
+                   		font-size: 4vh;
+                   		display: inline-block;
+                   		width: calc(100% / 3);
+                   		height: 8vh; //calc(100% / 9);
+                   		line-height: 8vh;
+                   		padding-left: 5%;
+                   		padding-right: 5%;
+                   		border: 1px solid Gray;
+                   		text-align: center;
+                   		font-family: Arial, Helvetica, sans-serif;
+                   		border-radius: 5px;
+                   	}
+                   	/* default "keyboard" */
+
+                   	.small {
+                   		font-size: 4vh;
+                     color: lime;
+                   		display: inline-block;
+                   		height: 7vh;
+                   		line-height: 7vh;
+                   		padding-left: 20%;
+                   		padding-right: 20%;
+                   		border: 1px solid Gray;
+                   		text-align: center;
+                   		font-family: Arial, Helvetica, sans-serif;
+                   		border-radius: 5px;
+                   	}
+                   	/* banner hole details */
+
+                   	#holedetails {
+                   		color: white;
+                   		background: black;
+                   		font-size: 3vh;
+                   		display: inline-block;
+                   		width: 100%;
+                   		height: 5vh;
+                   		line-height: 5vh;
+                   		padding-left: 5%;
+                   		padding-right: 5%;
+                   		border: 1px solid Gray;
+                   		text-align: center;
+                   		font-family: Arial, Helvetica, sans-serif;
+                   		border-radius: 5px;
+                   	}
+
+
+
+                   	#player4ballplayer {
+                   		width: 30%;
+                   		padding: 1vw;
+
+                   	}
+
+                   	#player4ballname {
+                   		width: 55%;
+                   		padding: 1vw;
+
+                   	}
+
+                   	#player4ballhcp {
+                   		width: 15%;
+                   		padding: 1vw;
+
+                   	}
+
+                   	.submit {
+                   		font-size: 100%;
+                   		color: white;
+                   		//background: dodgerBlue;
+                   		height: 100%;
+                   		line-height: 10vh;
+                   		text-align: center;
+                   	}
+
+
+
+
+                   	#sending {
+                   		position: relative;
+                   		background: black;
+                   	}
+
+
+
+                       #front9 {
+                         color:  white;
+                         //height:  100vh;
+                       }
+
+                       tr {
+                           text-align: center;
+                       }
+                       td {
+                           width: calc(100vw/6);
+                       }
+                       .head {
+                           font-size: 2vh;
+                       }
+
+                       #hole1,
+                       #hole2,
+                       #hole3,
+                       #hole4,
+                       #hole5,
+                       #hole6,
+                       #hole7,
+                       #hole8,
+                       #hole9,
+                       #hole10,
+                       #hole11,
+                       #hole12,
+                       #hole13,
+                       #hole14,
+                       #hole15,
+                       #hole16,
+                       #hole17,
+                       #hole18 {
+                           color: cyan;
+                       }
+
+                       #front9points ,
+                       #back9points {
+                           border: 1px solid cyan;
+                       }
+
+
+                       #score1,
+                       #score2,
+                       #score3,
+                       #score4,
+                       #score5,
+                       #score6,
+                       #score7,
+                       #score8,
+                       #score9 {
+                           //margin: 3vh;
+                           width: calc(100vw / 3);
+                           color: lime;
+                           border-radius: 10px;
+                           border: 5px solid gray;
+                           height:12vh;
+                           font-size: 10vw;
+
+                       }
+
+                       #pageone {
+
+                       }
+
+                      #acceptpanel, #statspanel {
+                          display: none;
+                          position: fixed;
+                          //top: 20vh;
+
+                          bottom: 5vh;
+                          //left: 2vw;
+                          //right: 20vw;
+
+                        border: 1px silver solid;
+                          background: black;
+                          color: white;
+                          font-size: 4vw;
+                          padding: 5vw;
+                          border-radius: 5px;
+                          text-align: center;
+
+                          margin-left: 14vw;
+                          //margin-right: 5vw;
+                          //margin: auto;
+                          //width: 80vw;
+                          //height: 40vh;
+
+                          //opacity: 1;
+
+                      }
+
+                   .button1 {
+                       width: 25vw;
+                       height: 10vh;
+                       text-align: center;
+                       //padding: 2vw;
+                      font-size: 4vw;
+                       border-radius: 5px;
+                       //margin: 5vw;
+                       background: silver;
+                   }
+
+                   .spacer1vh {
+                       //height: 2vh;
+                       display: flex;
+                       padding: 0.5vh;
+                   }
+
+                   #podium, #home, #stat {
+                       height: 5vh;
+                       width: 5vh;
+                   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   /* for each day */
+                   #createleaderboarditems {
+                       text-align: center;
+                       color: white;
+                       font-size: 4vh;
+                       height: auto;
+                       display: block;
+                   }
+
+                   .team {
+                       //position: absolute;
+                       width: 90%;
+                       height: 5vh;
+                       margin-left: 5%;
+                       margin-top: 2%;
+                       margin-bottom: 2%;
+                       background: rgba(105, 105, 105, 0.8);
+                       box-shadow: 0 3px 5px black;
+                       display: flex;
+                       align-items: center;
+                       transition-property: top;
+                       transition-duration: 1500ms;
+                       border-radius: 10px;
+                       transition-timing-function: cubic-bezier(
+                           0.68,
+                           -0.55,
+                           0.265,
+                           1.55
+                       );
+                       border: 4px solid rgba(255, 255, 255, 0.3);
+                       background-clip: padding-box;
+                   }
+
+                   .name {
+                       //height: 50%;
+                       width: 30%;
+                       display: flex;
+                       align-items: center;
+                       justify-content: left;
+                       font-size: 1.3rem;
+                       color: white;
+                       font-weight: 400;
+                       text-transform: capitalize;
+                   }
+
+                   .scores {
+                       //height: 50%;
+                       width: 12%;
+                       font-size: 1.3rem;
+                       color: white;
+                       font-weight: 400;
+                       display: flex;
+                       text-align: center;
+                       justify-content: center;
+                   }
+
+                   .position {
+                       //height: 50%;
+                       width: 12%;
+                       font-size: 1.3rem;
+                       color: white;
+                       font-weight: 400;
+                       display: flex;
+                       text-align: center;
+                       justify-content: center;
+                   }
+
+
+            #headerinfo {
+            padding-top: 2vh;
+            padding-bottom: 1vh;
+            color: white;
+            font-size: 7vw;
+            display: flex;
+            text-align: center;
+            justify-content: center;
+
+
+
+
+
+            width: 80%;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            }
+
+            #footerinfo, #footerstats {
+            position: absolute;
+               bottom: 200px;
+               width:100%;
+            color: white;
+            font-size: 4vw;
+            display: flex;
+            text-align: center;
+            justify-content: center;
+            }
+
+            .bird {
+            width:8%;
+            padding-right: 1vw;
+            visibility: hidden;
+            }
+
+            .birdimg {
+            src: "bird.png";
+            height:2vh;
+            width: 7vw;
+            display: flex;
+            text-align: center;
+            justify-content: center;
+            padding-left: 1vw;
+            padding-right: 1vw;
+            }
+
+            .flag {
+            width:7%;
+            visibility: hidden;
+            }
+
+            .flagimg {
+            src: "flag.png";
+            height:2vh;
+            width: 7vw;
+            display: flex;
+            text-align: center;
+            justify-content: center;
+            padding-left: 1vw;
+            padding-right: 1vw;
+            }
+
+            #statsinfo {
+            width: 300px;
+            height: 300px;
+            border: 1px solid cyan;
+            display: flex;
+            }
+
+            #statsinfo div {
+            border: 1px sold yellow;
+            flex: 1;
+            }
+
+
+
+
+
+
+                        .table {
+                            align: left;
+                            cellpadding: 1;
+                            cellspacing: 1;
+
+
+                        }
+
+
+
+
+
+            .table_component {
+            overflow: auto;
+            width: 100%;
+            }
+
+            .table_component table {
+            //border: 1px solid #dededf;
+            height: 100%;
+            width: 100%;
+            //table-layout: fixed;
+            border-collapse: collapse;
+            border-spacing: 1px;
+            text-align: center;
+            font-size: 3.5vw;
+            }
+
+            .table_component caption {
+            caption-side: top;
+            text-align: left;
+            }
+
+            .table_component th {
+            //border: 1px solid indigo;
+            background-color: #1589FF;
+            color: cyan; //white;
+            padding: 5px;
+            }
+
+            .table_component td {
+            //border: 1px solid indigo;
+            background-color: dodgerBlue;
+            color: white;
+            padding: 5px;
+            //border: 1px solid silver;
+            }
+
+            .table_component table tbody tr:nth-of-type(even) > * {
+            background: #1589FF;
+            }
+
+            #toptr {
+            color: cyan;
+            }
+
+            .cyan {
+
+            background: dodgerBlue;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="pageone">
+            <!-- scoreentry -->
+            <div class="child-one">
+                <div onclick="toggleDropdown()" class="dropbtn" id="dropbtn">select player</div>
+
+                <div id="playersDropdown" class="dropdown-content"></div>
+            </div>
+        </div>
+
+        <div id="pagetwo">
+            <!-- leaderboard -->
+            <div class="child-two">
+                <div id="headerpagetwo">Leaderboard</div>
+
+                <!-- icon link to stats -->
+                <div id="iconpagetwo" onclick="showPageThree()">
+                    <img id="stat" src="stat.png" width="90vw" />
+                </div>
+
+                <!-- popup stats panel -->
+                <div id="statspanel" onclick="hidestatspanel()">stats go here</div>
+
+                <!--
+
+
+
+
+
+
+
+
+
+<!--
+<div id="footerinfo" onclick="closeLeaderBoard()">
+<img src="exit.png" width="90vw" />
+</div>
+-->
+            </div>
+            <div id="createleaderboarditems">checking ...</div>
+        </div>
+
+        <div id="pagethree">
+            <!-- stats -->
+            <div class="child-three">
+                <div id="headerpagethree">no player selected</div>
+
+                <div id="iconpagethree" onclick="showPageOne()">
+                    <img id="home" src="home.png" width="90vw" />
+                </div>
+            </div>
+            <div class="table_component" role="region" tabindex="0">
+                <table>
+                    <thead>
+                        <tr id="toptr">
+                            <th>Hole</th>
+                            <th>par</th>
+                            <th>si</th>
+                            <th>strokes</th>
+                            <th>points</th>
+                            <th>%over</th>
+                            <th>perf</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td id="a1"></td>
+                            <td id="b1"></td>
+                            <td id="c1"></td>
+                            <td id="d1"></td>
+                            <td id="e1"></td>
+                            <td id="f1"></td>
+                            <td id="g1"></td>
+                        </tr>
+                        <tr>
+                            <td id="a2"></td>
+                            <td id="b2"></td>
+                            <td id="c2"></td>
+                            <td id="d2"></td>
+                            <td id="e2"></td>
+                            <td id="f2"></td>
+                            <td id="g2"></td>
+                        </tr>
+                        <tr>
+                            <td id="a3"></td>
+                            <td id="b3"></td>
+                            <td id="c3"></td>
+                            <td id="d3"></td>
+                            <td id="e3"></td>
+                            <td id="f3"></td>
+                            <td id="g3"></td>
+                        </tr>
+                        <tr>
+                            <td id="a4"></td>
+                            <td id="b4"></td>
+                            <td id="c4"></td>
+                            <td id="d4"></td>
+                            <td id="e4"></td>
+                            <td id="f4"></td>
+                            <td id="g4"></td>
+                        </tr>
+                        <tr>
+                            <td id="a5"></td>
+                            <td id="b5"></td>
+                            <td id="c5"></td>
+                            <td id="d5"></td>
+                            <td id="e5"></td>
+                            <td id="f5"></td>
+                            <td id="g5"></td>
+                        </tr>
+                        <tr>
+                            <td id="a6"></td>
+                            <td id="b6"></td>
+                            <td id="c6"></td>
+                            <td id="d6"></td>
+                            <td id="e6"></td>
+                            <td id="f6"></td>
+                            <td id="g6"></td>
+                        </tr>
+                        <tr>
+                            <td id="a7"></td>
+                            <td id="b7"></td>
+                            <td id="c7"></td>
+                            <td id="d7"></td>
+                            <td id="e7"></td>
+                            <td id="f7"></td>
+                            <td id="g7"></td>
+                        </tr>
+                        <tr>
+                            <td id="a8"></td>
+                            <td id="b8"></td>
+                            <td id="c8"></td>
+                            <td id="d8"></td>
+                            <td id="e8"></td>
+                            <td id="f8"></td>
+                            <td id="g8"></td>
+                        </tr>
+                        <tr>
+                            <td id="a9"></td>
+                            <td id="b9"></td>
+                            <td id="c9"></td>
+                            <td id="d9"></td>
+                            <td id="e9"></td>
+                            <td id="f9"></td>
+                            <td id="g9"></td>
+                        </tr>
+                        <tr>
+                            <td id="a10"></td>
+                            <td id="b10"></td>
+                            <td id="c10"></td>
+                            <td id="d10"></td>
+                            <td id="e10"></td>
+                            <td id="f10"></td>
+                            <td id="g10"></td>
+                        </tr>
+                        <tr>
+                            <td id="a11"></td>
+                            <td id="b11"></td>
+                            <td id="c11"></td>
+                            <td id="d11"></td>
+                            <td id="e11"></td>
+                            <td id="f11"></td>
+                            <td id="g11"></td>
+                        </tr>
+                        <tr>
+                            <td id="a12"></td>
+                            <td id="b12"></td>
+                            <td id="c12"></td>
+                            <td id="d12"></td>
+                            <td id="e12"></td>
+                            <td id="f12"></td>
+                            <td id="g12"></td>
+                        </tr>
+                        <tr>
+                            <td id="a13"></td>
+                            <td id="b13"></td>
+                            <td id="c13"></td>
+                            <td id="d13"></td>
+                            <td id="e13"></td>
+                            <td id="f13"></td>
+                            <td id="g13"></td>
+                        </tr>
+                        <tr>
+                            <td id="a14"></td>
+                            <td id="b14"></td>
+                            <td id="c14"></td>
+                            <td id="d14"></td>
+                            <td id="e14"></td>
+                            <td id="f14"></td>
+                            <td id="g14"></td>
+                        </tr>
+                        <tr>
+                            <td id="a15"></td>
+                            <td id="b15"></td>
+                            <td id="c15"></td>
+                            <td id="d15"></td>
+                            <td id="e15"></td>
+                            <td id="f15"></td>
+                            <td id="g15"></td>
+                        </tr>
+                        <tr>
+                            <td id="a16"></td>
+                            <td id="b16"></td>
+                            <td id="c16"></td>
+                            <td id="d16"></td>
+                            <td id="e16"></td>
+                            <td id="f16"></td>
+                            <td id="g16"></td>
+                        </tr>
+                        <tr>
+                            <td id="a17"></td>
+                            <td id="b17"></td>
+                            <td id="c17"></td>
+                            <td id="d17"></td>
+                            <td id="e17"></td>
+                            <td id="f17"></td>
+                            <td id="g17"></td>
+                        </tr>
+                        <tr>
+                            <td id="a18"></td>
+                            <td id="b18"></td>
+                            <td id="c18"></td>
+                            <td id="d18"></td>
+                            <td id="e18"></td>
+                            <td id="f18"></td>
+                            <td id="g18"></td>
+                        </tr>
+                        <tr>
+                            <td id="a19"></td>
+                            <td id="b19"></td>
+                            <td id="c19"></td>
+                            <td id="d19"></td>
+                            <td id="e19"></td>
+                            <td id="f19"></td>
+                            <td id="g19"></td>
+                        </tr>
+
+                        <tr>
+                            <td id="a20"></td>
+                            <td id="b20"></td>
+                            <td id="c20"></td>
+                            <td id="d20"></td>
+                            <td id="e20"></td>
+                            <td id="f20"></td>
+                            <td id="g20"></td>
+                        </tr>
+                        <tr>
+                            <td id="a21"></td>
+                            <td id="b21"></td>
+                            <td id="c21"></td>
+                            <td id="d21"></td>
+                            <td id="e21"></td>
+                            <td id="f21"></td>
+                            <td id="g21"></td>
+                        </tr>
+                        <tr>
+                            <td id="a22"></td>
+                            <td id="b22"></td>
+                            <td id="c22"></td>
+                            <td id="d22"></td>
+                            <td id="e22"></td>
+                            <td id="f22"></td>
+                            <td id="g22"></td>
+                        </tr>
+                        <tr>
+                            <td id="a23"></td>
+                            <td id="b23"></td>
+                            <td id="c23"></td>
+                            <td id="d23"></td>
+                            <td id="e23"></td>
+                            <td id="f23"></td>
+                            <td id="g23"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="margin-top: 8px"></div>
+            </div>
+            <!--
+<div id="footerstats">
+<img src="exit.png" width="90vw" />
+</div>
+-->
+        </div>
+        <!-- end of pagethree -->
+
+        <!-- spacer -->
+        <div class="spacer1vh"></div>
+
+        <!-- popup accept panel -->
+        <div id="acceptpanel">
+            <span id="playerx"></span>
+            <br /><br />
+
+            Accept to save or Reject to re-edit.
+            <br /><br />
+            <button class="button1" onclick="rejectButton()">Reject</button>
+            <button class="button1" onclick="acceptButton()">Accept</button>
+        </div>
+
+        <!-- numbers grid -->
+        <div id="front9">
+            <table class="table" border="1" style="height: 85%; width: 100%">
+                <tbody>
+                    <tr>
+                        <td class="head">hole</td>
+                        <td class="head">strokes</td>
+                        <td class="head">points</td>
+                        <td class="head">hole</td>
+                        <td class="head">strokes</td>
+                        <td class="head">points</td>
+                    </tr>
+                    <tr>
+                        <td id="hole1" onclick="resethole(this.id)">1</td>
+                        <td id="strokes1">0</td>
+                        <td id="points1">0</td>
+                        <td id="hole10" onclick="resethole(this.id)">10</td>
+                        <td id="strokes10">0</td>
+                        <td id="points10">0</td>
+                    </tr>
+                    <tr>
+                        <td id="hole2" onclick="resethole(this.id)">2</td>
+                        <td id="strokes2">0</td>
+                        <td id="points2">0</td>
+                        <td id="hole11" onclick="resethole(this.id)">11</td>
+                        <td id="strokes11">0</td>
+                        <td id="points11">0</td>
+                    </tr>
+                    <tr>
+                        <td id="hole3" onclick="resethole(this.id)">3</td>
+                        <td id="strokes3">0</td>
+                        <td id="points3">0</td>
+                        <td id="hole12" onclick="resethole(this.id)">12</td>
+                        <td id="strokes12">0</td>
+                        <td id="points12">0</td>
+                    </tr>
+                    <tr>
+                        <td id="hole4" onclick="resethole(this.id)">4</td>
+                        <td id="strokes4">0</td>
+                        <td id="points4">0</td>
+                        <td id="hole13" onclick="resethole(this.id)">13</td>
+                        <td id="strokes13">0</td>
+                        <td id="points13">0</td>
+                    </tr>
+                    <tr>
+                        <td id="hole5" onclick="resethole(this.id)">5</td>
+                        <td id="strokes5">0</td>
+                        <td id="points5">0</td>
+                        <td id="hole14" onclick="resethole(this.id)">14</td>
+                        <td id="strokes14">0</td>
+                        <td id="points14">0</td>
+                    </tr>
+                    <tr>
+                        <td id="hole6" onclick="resethole(this.id)">6</td>
+                        <td id="strokes6">0</td>
+                        <td id="points6">0</td>
+                        <td id="hole15" onclick="resethole(this.id)">15</td>
+                        <td id="strokes15">0</td>
+                        <td id="points15">0</td>
+                    </tr>
+                    <tr>
+                        <td id="hole7" onclick="resethole(this.id)">7</td>
+                        <td id="strokes7">0</td>
+                        <td id="points7">0</td>
+                        <td id="hole16" onclick="resethole(this.id)">16</td>
+                        <td id="strokes16">0</td>
+                        <td id="points16">0</td>
+                    </tr>
+                    <tr>
+                        <td id="hole8" onclick="resethole(this.id)">8</td>
+                        <td id="strokes8">0</td>
+                        <td id="points8">0</td>
+                        <td id="hole17" onclick="resethole(this.id)">17</td>
+                        <td id="strokes17">0</td>
+                        <td id="points17">0</td>
+                    </tr>
+                    <tr>
+                        <td id="hole9" onclick="resethole(this.id)">9</td>
+                        <td id="strokes9">0</td>
+                        <td id="points9">0</td>
+                        <td id="hole18" onclick="resethole(this.id)">18</td>
+                        <td id="strokes18">0</td>
+                        <td id="points18">0</td>
+                    </tr>
+                    <tr>
+                        <td>total</td>
+                        <td id="front9strokes">0</td>
+                        <td id="front9points">0</td>
+                        <td>total</td>
+                        <td id="back9strokes">0</td>
+                        <td id="back9points">0</td>
+                    </tr>
+                </tbody>
+            </table>
+            <!-- spacer -->
+
+            <div class="spacer1vh"></div>
+
+            <!-- numberpad -->
+            <table class="table" border="0" style="height: 85%; width: 100%">
+                <tbody>
+                    <tr>
+                        <td colspan="2" id="score1" onclick="numberScore(this.id)">1</td>
+                        <td colspan="2" id="score2" onclick="numberScore(this.id)">2</td>
+                        <td colspan="2" id="score3" onclick="numberScore(this.id)">3</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" id="score4" onclick="numberScore(this.id)">4</td>
+                        <td colspan="2" id="score5" onclick="numberScore(this.id)">5</td>
+                        <td colspan="2" id="score6" onclick="numberScore(this.id)">6</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" id="score7" onclick="numberScore(this.id)">7</td>
+                        <td colspan="2" id="score8" onclick="numberScore(this.id)">8</td>
+                        <td colspan="2" id="score9" onclick="numberScore(this.id)">9</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <!--end of front 9 -->
+
+        <form action="https://docs.google.com/forms/d/e/1FAIpQLSeabMfNlyrkFbnjhoI6aCh1aJD8D0gMAgig3nNKaAHxunYTcQ/formResponse" id="my-form" method="post" name="my-form" target="my-response-iframe">
+      <!-- name -->
+      <input id="mx693174004" name="entry.693174004" type="text" value="default" />
+      <!-- score -->
+      <input id="mx620915683" name="entry.620915683" type="text" value="default" />
+      <!-- day -->
+      <input id="mx1693107131" name="entry.1693107131" type="text" value="default" />
+      <!-- c9 -->
+      <input id="mx2003386189" name="entry.2003386189" type="text" value="default" />
+      <!-- c6 -->
+      <input id="mx674343360" name="entry.674343360" type="text" value="default" />
+      <!-- c3 -->
+      <input id="mx198561045" name="entry.198561045" type="text" value="default" />
+      <!-- c1 -->
+      <input id="mx843506492" name="entry.843506492" type="text" value="default" />
+
+      <input type="submit" />
+    </form>
+    <!-- google iframe inserted here - invisible -->
+    <iframe title="roundinput" height="0" id="my-response-iframe" name="my-response-iframe" src="https://docs.google.com/forms/d/e/1FAIpQLSeabMfNlyrkFbnjhoI6aCh1aJD8D0gMAgig3nNKaAHxunYTcQ/viewform?embedded=true" width="0">
+    </iframe>
+
+        <script>
+            // prevent default img menu of options
+            document.addEventListener("contextmenu", (event) => {
+                event.preventDefault();
+            });
+
+            //=================================================================================
+            // this runs on startup or reload
+            //
+            //=================================================================================
+            // declare global variables
+
+            var currenthole = 0;
+
+            var selectedplayer = 1;
+            // highlight first player entry
+            //	document.getElementById("p1name").classList.add("highlight");
+            var arrCourse = [];
+            //var arrHcps = [];
+            //var arrPlayers = [];
+            var arrBirdies = [];
+            var arrStatsData = [];
+            //var arrLadies = [];
+            var arrOptions = [];
+            var oldArrOptions = [];
+            var arrPlayersDropdown = [];
+            var arrHcpsDropdown = [];
+            var compcourse = "none";
+            var compdate = "";
+            var shotsscore = "";
+
+            // declare global variables
+            var hcp = "0";
+            var player = "select player";
+            var comp;
+            var course = "";
+            var arrOptions = [];
+            var hcplist = "";
+            var msglist = "";
+            var msglistcount = 0;
+            var player1name = "player 1";
+
+            var player1hcp = "?";
+            var fullday = "";
+            //var datastream;
+            var player1teecolor = "yellow";
+
+            var whichhole = 1;
+            var frontp1 = 0;
+            var frontp2 = 0;
+            var frontp3 = 0;
+            var backp1 = 0;
+            var backp2 = 0;
+            var backp3 = 0;
+            var allp1 = 0;
+            var allp2 = 0;
+            var allp3 = 0;
+            var fronttxt9 = "";
+            var backtxt9 = "";
+            var alltxt18 = "";
+            var winspercent = 0;
+            var scorelist = "";
+
+            var data;
+
+            var currentday;
+
+            //==============================================================
+            // data may change so retrieve it on each occasion
+            //==============================================================
+            // retrieve arrays
+
+            dd = new Date();
+            day = dd.getDay();
+            date = dd.getDate();
+            month = dd.getMonth();
+            days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            //============================================
+            // default
+            //console.log(day + " using Monday as default")
+            // console.log(day + " Monday")
+            //course = "Calanova";
+            fullday = days[day] + " " + date + " " + months[month];
+            currentday = days[day];
+
+            //console.log(fullday);
+            if (days[day] === "Saturday") {
+                setupCourseSaturday();
+            }
+            if (days[day] === "Sunday") {
+                setupCourseSunday();
+            }
+            if (days[day] === "Monday") {
+                setupCourseMonday();
+            }
+            if (days[day] === "Tuesday") {
+                setupCourseTuesday();
+            }
+
+            function setupCourseSaturday() {
+                // set up courses with details for calculations etc.
+                // array ["hole num",par,si]
+                // Nobilis
+                // Saturday
+                // hole, par, si
+                arrCourse = [
+                    [0, 0, 0],
+                    [1, 4, 2],
+                    [2, 4, 6],
+                    [3, 4, 14],
+                    [4, 3, 10],
+                    [5, 4, 17],
+                    [6, 5, 11],
+                    [7, 4, 9],
+                    [8, 5, 5],
+                    [9, 3, 12],
+                    [10, 4, 7],
+                    [11, 5, 18],
+                    [12, 4, 1],
+                    [13, 3, 4],
+                    [14, 4, 16],
+                    [15, 4, 3],
+                    [16, 3, 8],
+                    [17, 4, 13],
+                    [18, 5, 15]
+                ];
+            }
+
+            function setupCourseSunday() {
+                // set up courses with details for calculations etc.
+                // array ["hole num",par,si]
+                // Montgomerie
+                // Sunday
+                // hole, par, si
+                arrCourse = [
+                    [0, 0, 0],
+                    [1, 5, 7],
+                    [2, 3, 17],
+                    [3, 4, 13],
+                    [4, 5, 9],
+                    [5, 3, 11],
+                    [6, 4, 1],
+                    [7, 4, 5],
+                    [8, 3, 15],
+                    [9, 4, 3],
+                    [10, 4, 16],
+                    [11, 5, 10],
+                    [12, 4, 2],
+                    [13, 5, 8],
+                    [14, 3, 14],
+                    [15, 4, 6],
+                    [16, 3, 18],
+                    [17, 4, 12],
+                    [18, 5, 4]
+                ];
+            }
+
+            function setupCourseMonday() {
+                // set up courses with details for calculations etc.
+                // array ["hole num",par,si]
+                // Carya
+                // Monday
+                // hole, par, si
+                arrCourse = [
+                    [0, 0, 0],
+                    [1, 4, 14],
+                    [2, 3, 16],
+                    [3, 4, 2],
+                    [4, 4, 6],
+                    [5, 4, 4],
+                    [6, 3, 10],
+                    [7, 5, 8],
+                    [8, 3, 18],
+                    [9, 4, 12],
+                    [10, 5, 3],
+                    [11, 4, 1],
+                    [12, 5, 13],
+                    [13, 4, 9],
+                    [14, 3, 17],
+                    [15, 5, 11],
+                    [16, 4, 15],
+                    [17, 4, 7],
+                    [18, 4, 5]
+                ];
+            }
+
+            function setupCourseTuesday() {
+                // set up courses with details for calculations etc.
+                // array ["hole num",par,si]
+                // Montgomerie
+                // Tuesday
+                // hole, par, si
+                arrCourse = [
+                    [0, 0, 0],
+                    [1, 5, 7],
+                    [2, 3, 17],
+                    [3, 4, 13],
+                    [4, 5, 9],
+                    [5, 3, 11],
+                    [6, 4, 1],
+                    [7, 4, 5],
+                    [8, 3, 15],
+                    [9, 4, 3],
+                    [10, 4, 16],
+                    [11, 5, 10],
+                    [12, 4, 2],
+                    [13, 5, 8],
+                    [14, 3, 14],
+                    [15, 4, 6],
+                    [16, 3, 18],
+                    [17, 4, 12],
+                    [18, 5, 4]
+                ];
+            }
+
+          
+
+            //===========================
+            // this code runs at startup
+            //===========================
+            //change wording to show downloading, change back when complete
+            document.getElementById("dropbtn").innerText = "searching ...";
+            getData4Dropdown();
+
+            // need to set up a couple of arrays from the data in google sheets
+            async function getData4Dropdown() {
+                datastream = await fetch("https://opensheet.elk.sh/1NJXGls8nRMSZtVL7lalEd2q_E8PTL2c2PE1hV4wMoiY/hcps");
+
+                if (!datastream.ok) {
+                    const message = `An error has occured: ${datastream.status}`;
+                    //throw new Error(message);
+                    alert("error: " + message);
+                } else {
+                    var resultsarray = await datastream.json();
+                    // split into separate arrays
+                    arrPlayersDropdown = resultsarray.map((d) => d.players);
+                    arrHcpsDropdown = resultsarray.map((d) => d.hcps);
+
+                    // remove null items
+                    arrPlayersDropdown = arrPlayersDropdown.filter(function (el) {
+                        return el != null;
+                    });
+                    arrHcpsDropdown = arrHcpsDropdown.filter(function (el) {
+                        return el != null;
+                    });
+
+                    // remove empty items
+                    arrPlayersDropdown = arrPlayersDropdown.filter(function (el) {
+                        return el != "";
+                    });
+                    arrHcpsDropdown = arrHcpsDropdown.filter(function (el) {
+                        return el != "";
+                    });
+
+                    //dd = new Date();
+                    //day = dd.getDay();
+
+                    //currentday = resultsarray[0].updated;
+
+                    // put correct wording back - signifies download completed
+                    document.getElementById("dropbtn").innerText = "select player";
+
+                    start();
+                }
+            }
+
+            //=============================================================
+            //=============================================================
+            // function start()
+            // - initialise everything and do checks etc.
+            //=============================================================
+            function start() {
+                // create options array for dropdown
+                for (var i = 0; i < arrPlayersDropdown.length; i++) {
+                    x = arrPlayersDropdown[i];
+                    arrOptions.push([x, 0]);
+                }
+
+                // create player dropdown
+                var select = document.getElementById("playersDropdown");
+                // this is what is created
+                //<a id="myLink1" href="#" onclick='dropSelected(this.innerText);return false;'>Graham Airey</a>
+                //
+                for (var i = 0; i < arrOptions.length; i++) {
+                    var el = document.createElement("a");
+                    el.id = "myLink" + i;
+                    el.setAttribute("onclick", "dropSelected(this.innerText);return false;");
+                    el.setAttribute("href", "#");
+                    el.innerText = arrOptions[i][0];
+                    select.appendChild(el);
+                }
+            } // end function start()
+
+            // Close the dropdown if the user clicks outside of it
+            window.onclick = function (event) {
+                if (!event.target.matches(".dropbtn")) {
+                    var dropdowns = document.getElementsByClassName("dropdown-content");
+                    var i;
+                    for (i = 0; i < dropdowns.length; i++) {
+                        var openDropdown = dropdowns[i];
+                        if (openDropdown.classList.contains("show")) {
+                            openDropdown.classList.remove("show");
+                        }
+                    }
+                }
+            };
+
+            //=============================================================
+            // functions - run when called
+            //=============================================================
+
+            //=============================================================
+            // function dropSelected(playerName)
+            // - selects player
+            //=============================================================
+            // name selected, do stuff
+            function dropSelected(playerName) {
+                //console.log(playerName)
+
+                // retrieve dropdown info
+                for (var k = 0; k < arrPlayersDropdown.length; k++) {
+                    if (arrPlayersDropdown[k] == playerName) {
+                        //found = true;
+                        //pos = k;
+                        hcp = arrHcpsDropdown[k];
+                        player1hcp = Math.round(hcp);
+                        player1name = playerName;
+                        // change "select player to course
+                        document.getElementById("dropbtn").innerText =
+                            player1name + " " + player1hcp + ":  " + currentday; //  days[day];
+                    }
+                }
+
+                // close dropdown
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                var i;
+                for (i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains("show")) {
+                        openDropdown.classList.remove("show");
+                    }
+                }
+
+                // recalc in case a player name has changed
+                calcAllHoles();
+                document.getElementById("hole1").style.color = "black";
+                document.getElementById("hole1").style.background = "lime";
+
+                // highlight doublebogey
+                doubleBogeyCalc(hcp, arrCourse[1][1], arrCourse[1][2]);
+            }
+            //=============================================================
+            // function toggleDropdown()
+            // - show player name choices
+            //=============================================================
+            function toggleDropdown() {
+                // When the user clicks on the button, toggle between hiding and showing the dropdown content
+                document.getElementById("playersDropdown").classList.toggle("show");
+            }
+            //=================================================================================
+            // function numberScore(id)
+            // - enter player score and move on
+            //=================================================================================
+            function numberScore(id) {
+                // id is number button pressed eg. score5
+                // move onto first hole
+                currenthole++;
+                // set nexthole for highlight
+                nexthole = currenthole;
+                nexthole++;
+                if (nexthole >= 18) {
+                    nexthole = 18;
+                }
+
+                // color the hole
+                for (var i = 1; i <= 18; i++) {
+                    document.getElementById("hole" + i).style.color = "cyan";
+                    document.getElementById("hole" + i).style.background = "black";
+                }
+                document.getElementById("hole" + nexthole).style.color = "black";
+                document.getElementById("hole" + nexthole).style.background = "lime";
+
+                // highlight double bogey hole
+                if (currenthole <= 18) {
+                    // highlight doublebogey for next hole
+                    doubleBogeyCalc(hcp, arrCourse[nexthole][1], arrCourse[nexthole][2]);
+
+                    // put scores and points in current hole
+                    document.getElementById("strokes" + currenthole).innerText = id.replace("score", "");
+                    document.getElementById("points" + currenthole).innerText = pointsCalc(
+                        hcp,
+                        arrCourse[currenthole][1],
+                        arrCourse[currenthole][2],
+                        id.replace("score", "")
+                    );
+
+                    // update calc totals
+                    totalScores();
+                }
+
+                // update totals and show accept panel
+                if (currenthole >= 18) {
+                    currenthole = 18;
+                    var total18points =
+                        parseInt(document.getElementById("front9points").innerText) +
+                        parseInt(document.getElementById("back9points").innerText);
+
+                    document.getElementById("playerx").innerHTML = player1name + " " + total18points + " points";
+
+                    document.getElementById("acceptpanel").style.display = "block";
+                }
+            }
+            //=============================================================
+            // function resethole(id)
+            // - allow restart of score entry from a point
+            //=============================================================
+            function resethole(id) {
+                // reset hole current selection
+                for (var i = 1; i <= 18; i++) {
+                    document.getElementById("strokes" + i).style.color = "cyan";
+                    document.getElementById("strokes" + i).style.background = "black";
+                }
+                currenthole = id.replace("hole", "");
+                document.getElementById("strokes" + currenthole).style.color = "black";
+                document.getElementById("strokes" + currenthole).style.background = "lime";
+                currenthole--;
+                // recalc totals
+                totalScores();
+            }
+            //=============================================================
+            // function totalScores()
+            // - calc totals
+            //=============================================================
+            function totalScores() {
+                totalstrokesfront9 = 0;
+                totalstrokesback9 = 0;
+                totalpointsfront9 = 0;
+                totalpointsback9 = 0;
+
+                checkdigits = "0123456789";
+
+                for (var i = 1; i <= 9; i++) {
+                    checkhole = document.getElementById("strokes" + i).innerText;
+                    if (checkdigits.indexOf(checkhole) > -1) {
+                        totalstrokesfront9 += parseInt(checkhole);
+                    }
+                }
+
+                for (var i = 10; i <= 18; i++) {
+                    checkhole = document.getElementById("strokes" + i).innerText;
+                    if (checkdigits.indexOf(checkhole) > -1) {
+                        totalstrokesback9 += parseInt(checkhole);
+                    }
+                }
+                // do points
+                for (var i = 1; i <= 9; i++) {
+                    checkhole = document.getElementById("points" + i).innerText;
+                    if (checkdigits.indexOf(checkhole) > -1) {
+                        totalpointsfront9 += parseInt(checkhole);
+                    }
+                }
+
+                for (var i = 10; i <= 18; i++) {
+                    checkhole = document.getElementById("points" + i).innerText;
+                    if (checkdigits.indexOf(checkhole) > -1) {
+                        totalpointsback9 += parseInt(checkhole);
+                    }
+                }
+
+                document.getElementById("front9strokes").innerText = totalstrokesfront9;
+                document.getElementById("back9strokes").innerText = totalstrokesback9;
+
+                document.getElementById("front9points").innerText = totalpointsfront9;
+                document.getElementById("back9points").innerText = totalpointsback9;
+            }
+
+            //=============================================================
+            // function pointsCalc(xhcp, xpar, xsi, xscore)
+            // - convert scores to stableford points
+            //=============================================================
+            function pointsCalc(xhcp, xpar, xsi, xscore) {
+                //console.log(xhcp +","+ xpar+","+xsi+","+xscore+" = ")
+                hcp = parseInt(xhcp);
+                hcp = hcp.toFixed();
+                par = parseInt(xpar);
+                si = parseInt(xsi);
+                score = parseInt(xscore);
+
+                allowance = 0;
+                if (score == 0) {
+                    return 0;
+                } else {
+                    // cope with minus hcp
+                    if (hcp < 0) {
+                        // 18 plus a minus hcp
+                        if (18 + parseInt(hcp) < si) {
+                            allowance = -1;
+                        }
+                    }
+                    // allowance
+                    if (hcp >= si) {
+                        allowance = 1;
+                    }
+                    if (hcp >= 18 + si) {
+                        allowance = 2;
+                    }
+                    if (hcp >= 36 + si) {
+                        allowance = 3;
+                    }
+                    // points
+                    var points = par + allowance + 2 - score;
+                    // remove negative numbers
+                    if (points < 0) {
+                        points = 0;
+                    }
+                    return points;
+                }
+            }
+
+            //=============================================================
+            // function doubleBogeyCalc(xhcp, xpar, xsi, xscore)
+            // - indicates score to No stableford points
+            //=============================================================
+            function doubleBogeyCalc(xhcp, xpar, xsi) {
+                // reset color of numbers
+                for (n = 1; n <= 9; n++) {
+                    el = document.getElementById("score" + n);
+                    if (el.classList.contains("cyan")) {
+                        el.classList.remove("cyan");
+                    }
+                }
+
+                var db = 0;
+                var temp = 0;
+                for (xscore = 1; xscore <= 9; xscore++) {
+                    temp = pointsCalc(xhcp, xpar, xsi, xscore);
+                    if (temp == 0) {
+                        db = xscore;
+                        break;
+                    }
+                }
+
+                // set color of doublebogey number
+                document.getElementById("score" + db).classList.add("cyan");
+            }
+
+            //=============================================================
+            // function submitForm()
+            // - send info from HTML form to google form
+            //=============================================================
+            function submitForm() {
+            var cb9 = parseInt(document.getElementById("points10").innerText);
+            cb9 += parseInt(document.getElementById("points11").innerText);
+            cb9 += parseInt(document.getElementById("points12").innerText);
+            cb9 += parseInt(document.getElementById("points13").innerText);
+            cb9 += parseInt(document.getElementById("points14").innerText);
+            cb9 += parseInt(document.getElementById("points15").innerText);
+            cb9 += parseInt(document.getElementById("points16").innerText);
+            cb9 += parseInt(document.getElementById("points17").innerText);
+            cb9 += parseInt(document.getElementById("points18").innerText);
+            
+            var cb6 = parseInt(document.getElementById("points13").innerText);
+            cb6 += parseInt(document.getElementById("points14").innerText);
+            cb6 += parseInt(document.getElementById("points15").innerText);
+            cb6 += parseInt(document.getElementById("points16").innerText);
+            cb6 += parseInt(document.getElementById("points17").innerText);
+            cb6 += parseInt(document.getElementById("points18").innerText);
+            
+            var cb3 = parseInt(document.getElementById("points16").innerText);
+            cb3 += parseInt(document.getElementById("points17").innerText);
+            cb3 += parseInt(document.getElementById("points18").innerText);
+            
+            var cb1 = parseInt(document.getElementById("points18").innerText);
+            
+        // player name
+        document.getElementById("mx693174004").value = player1name;
+        // score
+        document.getElementById("mx620915683").value = parseInt(document.getElementById("points1").innerText) +
+parseInt(document.getElementById("points2").innerText) +
+parseInt(document.getElementById("points3").innerText) +
+parseInt(document.getElementById("points4").innerText) +
+parseInt(document.getElementById("points5").innerText) +
+parseInt(document.getElementById("points6").innerText) +
+parseInt(document.getElementById("points7").innerText) +
+parseInt(document.getElementById("points8").innerText) +
+parseInt(document.getElementById("points9").innerText) + cb9;
+        
+        
+        
+        
+        
+        // day
+        document.getElementById("mx1693107131").value = currentday; //days[day];
+        // cb9
+        document.getElementById("mx2003386189").value = cb9;
+        // cb6
+        document.getElementById("mx674343360").value = cb6;
+        // cb3
+        document.getElementById("mx198561045").value = cb3;
+        // cb1
+        document.getElementById("mx843506492").value = cb1;
+        //===== submit data ==========
+        //============================
+        document.forms[0].submit();
+        //   document.getElementById("submit").innerText = "submit done";
+        // vibrate if android phone or "pop" for anything else
+        const canVibrate = window.navigator.vibrate;
+        if (canVibrate) {
+          window.navigator.vibrate(50);
+        }
+        document.getElementById("submit").style.background = "silver";
+        setTimeout(function() {
+          location.reload();
+        }, 500);
+      }
+
+            function resetInput() {
+                location.reload();
+            }
+
+            function acceptButton() {
+                document.getElementById("acceptpanel").style.display = "none";
+                submitForm();
+            }
+
+            function rejectButton() {
+                document.getElementById("acceptpanel").style.display = "none";
+            }
+
+            function clearForm() {
+                // reset each hole
+                for (var i = 1; i < arrTemp; i++) {
+                    document.getElementById(arrTemp[i]).innerText = "0";
+                }
+            }
+
+            function calcAllHoles() {
+                var teststring = "0123456789";
+                for (var i = 1; i <= 18; i++) {
+                    temp = document.getElementById("strokes" + i).innerText;
+                    if (teststring.indexOf(temp) > -1) {
+                        document.getElementById("points" + i).innerText = pointsCalc(
+                            player1hcp,
+                            arrCourse[i][1],
+                            arrCourse[i][2],
+                            document.getElementById("strokes" + i).innerText
+                        );
+                    }
+                }
+
+                totalScores();
+            }
+
+            function acceptButton() {
+                document.getElementById("acceptpanel").style.display = "none";
+                submitForm();
+            }
+
+            function rejectButton() {
+                document.getElementById("acceptpanel").style.display = "none";
+            }
+
+            function clearForm() {
+                // reset each hole
+                for (var i = 1; i <= 18; i++) {
+                    document.getElementById("strokes" + i).innerText = "0";
+                    document.getElementById("points" + i).innerText = "0";
+                }
+
+                document.getElementById("front9strokes").innerText = "0";
+                document.getElementById("back9strokes").innerText = "0";
+                document.getElementById("front9points").innerText = "0";
+                document.getElementById("back9points").innerText = "0";
+
+                currenthole = 1;
+                document.getElementById("hole18").style.background = "black";
+                document.getElementById("hole18").style.color = "cyan";
+
+                document.getElementById("strokes" + currenthole).style.color = "white";
+                document.getElementById("strokes" + currenthole).style.background = "black";
+
+                currenthole--;
+                // recalc totals
+                totalScores();
+            }
+
+        </script>
+    </body>
+</html>
