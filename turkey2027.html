@@ -813,7 +813,12 @@
         },
         false
       );
-     
+      
+      // prevent default img menu of options
+      document.addEventListener("contextmenu", (event) => {
+          event.preventDefault();
+      });
+      
       function nocountdown() {
         document.getElementById("countdown").style.display = "none";
         document.getElementById("overlay").style.display = "none";

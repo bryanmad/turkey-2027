@@ -273,7 +273,10 @@
         },
         false
       );
-        
+      // prevent default img menu of options
+      document.addEventListener("contextmenu", (event) => {
+          event.preventDefault();
+      }); 
         
         //listen for long downward swipe and show other screen
        let startX = 0;

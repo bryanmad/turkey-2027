@@ -288,7 +288,10 @@
         },
         false
       );
-      
+      // prevent default img menu of options
+      document.addEventListener("contextmenu", (event) => {
+          event.preventDefault();
+      });
       
        //listen for long downward swipe and show other screen
        let startX = 0;
@@ -398,17 +401,17 @@
       //console.log("leaderboard");
       //console.log(leaderboard);
        ll = calculatePayouts(leaderboard);
-       console.log("leaderboard================");
-       console.log(leaderboard);
-       console.log("leaderboard================");
+       //console.log("leaderboard================");
+       //console.log(leaderboard);
+       //console.log("leaderboard================");
        
        
        
                             //console.log("x = " + leaderboard);
                             //console.log("y = " + ll);
-       console.log("data================");                     
-       console.log(data);                     
-       console.log("data================");                    
+       //console.log("data================");                     
+       //console.log(data);                     
+       //console.log("data================");                    
                             
                             
                             useMoney();
@@ -566,7 +569,7 @@ function calculatePayouts(players) {
         if (!positionGroups[player.position]) {
             positionGroups[player.position] = [];
         }
-         console.log(player.position, player)
+         //console.log(player.position, player)
         positionGroups[player.position].push(player);
     });
 
@@ -636,7 +639,7 @@ function colorBorders() {
  
    for (i=0; i<16;i++){
       if (document.getElementById("pos" + i).innerText.includes("=")) {
-         console.log(i);
+         //console.log(i);
          txt = document.getElementById("pos" + i).innerText
          txt = txt.replace("= ","")
          txt = txt.replace("st","")
@@ -644,7 +647,7 @@ function colorBorders() {
          txt = txt.replace("rd","")
          txt = txt.replace("th","");
          
-         console.log("txt = " + txt)
+         //console.log("txt = " + txt)
          // sort out start
          if (firstrun) {
             oldtxt = txt;

@@ -387,9 +387,9 @@
         false
       );
       // prevent default img menu of options
-      //document.addEventListener("contextmenu", (event) => {
-      //    event.preventDefault();
-      //});
+      document.addEventListener("contextmenu", (event) => {
+          event.preventDefault();
+      });
       // declare global variables
       const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
       var data;

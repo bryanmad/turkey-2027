@@ -353,6 +353,10 @@
       //=================================================
       // for buttons
       //=================================================
+      // prevent default img menu of options
+      document.addEventListener("contextmenu", (event) => {
+          event.preventDefault();
+      });
       let pressHoldEvent = new CustomEvent("pressHold");
       // Increase or decrease this value (in milliseconds) to adjust
       // how long one should keep pressing down before the
