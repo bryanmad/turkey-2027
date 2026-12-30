@@ -1149,11 +1149,10 @@
             // highlight first player entry
             //	document.getElementById("p1name").classList.add("highlight");
             var arrCourse = [];
-            //var arrHcps = [];
-            //var arrPlayers = [];
+
             var arrBirdies = [];
             var arrStatsData = [];
-            //var arrLadies = [];
+
             var arrOptions = [];
             var oldArrOptions = [];
             var arrPlayersDropdown = [];
@@ -1174,8 +1173,7 @@
             var player1name = "player 1";
 
             var player1hcp = "?";
-            var fullday = "";
-            //var datastream;
+
             var player1teecolor = "yellow";
 
             var whichhole = 1;
@@ -1210,26 +1208,34 @@
             days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
             months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
             //============================================
-            // default
-            //console.log(day + " using Monday as default")
-            // console.log(day + " Monday")
-            //course = "Calanova";
-            fullday = days[day] + " " + date + " " + months[month];
+            
+
             currentday = days[day];
 
-            //console.log(fullday);
-            if (days[day] === "Saturday") {
+
+            if (currentday === "Saturday") {
                 setupCourseSaturday();
             }
-            if (days[day] === "Sunday") {
+            if (currentday === "Sunday") {
                 setupCourseSunday();
             }
-            if (days[day] === "Monday") {
+            if (currentday === "Monday") {
                 setupCourseMonday();
             }
-            if (days[day] === "Tuesday") {
+            if (currentday === "Tuesday") {
                 setupCourseTuesday();
             }
+
+
+if (currentday === "Wednesday" ||
+    currentday === "Thursday"  ||
+    currentday === "Friday") {
+    setupCourseTuesday();
+}
+
+
+
+
 
             function setupCourseSaturday() {
                 // set up courses with details for calculations etc.
@@ -1477,6 +1483,7 @@
 
                 // recalc in case a player name has changed
                 calcAllHoles();
+                // highlight first hole
                 document.getElementById("hole1").style.color = "black";
                 document.getElementById("hole1").style.background = "lime";
 
